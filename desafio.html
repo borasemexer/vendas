@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Desafio Gratuito 30 Dias | Tô Me Mexendo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --text: #0f0f0f;
+      --muted: #4b5563;
+      --pink: #ff1e7a;
+      --neon-green: #22e559;
+      --wa-green: #25d366;
+      --border: #e5e7eb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .top-bar {
+      background: #0f0f0f;
+      color: #ffffff;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 9px 12px;
+      letter-spacing: 0.3px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .top-bar span { color: var(--neon-green); }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 22px 16px 84px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 30, 122, 0.1);
+      color: var(--pink);
+      font-weight: 800;
+      font-size: 11.5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.2;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+    }
+    h1 .highlight-pink { color: var(--pink); }
+
+    .subheadline {
+      font-size: 15px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      background: var(--neon-green);
+      color: #051b0b;
+      text-align: center;
+      text-decoration: none;
+      border: none;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 16px;
+      padding: 18px 18px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(34, 229, 89, 0.35);
+      transition: transform 0.15s ease;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .cta-btn:active { transform: scale(0.98); }
+
+    .cta-sub {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 8px;
+      margin-bottom: 26px;
+    }
+
+    .section { margin-bottom: 34px; }
+    .section h2 {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.24;
+      margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+    .section-desc {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    /* Carrossel Horizontal */
+    .carousel-hint {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pink);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .horizontal-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .horizontal-scroll::-webkit-scrollbar { height: 6px; }
+    .horizontal-scroll::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 999px; }
+
+    .ba-card {
+      flex: 0 0 82%;
+      scroll-snap-align: center;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #fff;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+    }
+    .ba-card img {
+      width: 100%;
+      display: block;
+      height: auto;
+    }
+
+    /* Player Vertical Shorts */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      max-width: 310px;
+      margin: 0 auto 10px;
+      aspect-ratio: 9 / 16;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.12);
+      border: 2px solid #0f0f0f;
+      background: #000;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+    .video-caption {
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 18px;
+    }
+
+    /* Capa Leve para Vídeos Depoimentos */
+    .lite-yt {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #111;
+      cursor: pointer;
+      border: 1px solid #0f0f0f;
+    }
+    .lite-yt img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.88;
+      transition: opacity 0.2s;
+    }
+    .lite-yt:hover img { opacity: 1; }
+    .lite-yt .play-btn {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px; height: 58px;
+      background: var(--pink);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(255, 30, 122, 0.55);
+    }
+    .lite-yt .play-btn::after {
+      content: '';
+      border-style: solid;
+      border-width: 11px 0 11px 19px;
+      border-color: transparent transparent transparent #ffffff;
+      margin-left: 4px;
+    }
+    .lite-yt iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: 0;
+    }
+
+    /* Passo a Passo Visual */
+    .steps-box {
+      background: #0f0f0f;
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 20px 16px;
+      margin-bottom: 18px;
+    }
+    .steps-box h2 {
+      color: var(--neon-green);
+      font-size: 19px;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #1c1c1e;
+      border: 1px solid #2e2e32;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .step-item:last-of-type { margin-bottom: 14px; }
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--pink);
+      color: #ffffff;
+      font-weight: 900;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .step-text {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f3f4f6;
+      line-height: 1.35;
+    }
+    .step-text span {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: #9ca3af;
+      margin-top: 2px;
+    }
+    .free-alert {
+      background: rgba(34, 229, 89, 0.14);
+      border: 1px solid var(--neon-green);
+      color: #dcfce7;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* Entregáveis */
+    .deliverable-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .check-icon {
+      background: var(--neon-green);
+      color: #000;
+      font-weight: 900;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+      margin-top: 2px;
+    }
+    .deliverable-card h3 { font-size: 14.5px; font-weight: 800; margin-bottom: 2px; }
+    .deliverable-card p { font-size: 13px; color: var(--muted); }
+
+    .deliverable-note {
+      background: #fff5f9;
+      border: 1px dashed var(--pink);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--text);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* Cards de Vídeo Depoimento */
+    .testimonial-video-card {
+      flex: 0 0 74%;
+      scroll-snap-align: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+    }
+    .testimonial-tag {
+      display: inline-block;
+      background: #0f0f0f;
+      color: var(--neon-green);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    /* Comentários Instagram */
+    .ig-comments-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ig-comment-img {
+      width: 100%;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      display: block;
+    }
+
+    .ig-official-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 12px;
+      padding: 9px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+      text-decoration: none;
+    }
+    .ig-official-link svg {
+      width: 15px;
+      height: 15px;
+      fill: var(--pink);
+      flex-shrink: 0;
+    }
+
+    /* Box E após os 30 dias? */
+    .after-trial-box {
+      border: 2px solid var(--pink);
+      border-radius: 18px;
+      padding: 20px 16px;
+      background: #fff5f9;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+    .after-trial-box h3 {
+      font-size: 18px;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .after-trial-box p {
+      font-size: 14px;
+      color: var(--text);
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    /* Botão Flutuante Discreto */
+    .wa-float {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      width: 54px;
+      height: 54px;
+      background-color: var(--wa-green);
+      color: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45);
+      z-index: 999;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+    .wa-float:active { transform: scale(0.94); }
+    .wa-float svg {
+      width: 28px;
+      height: 28px;
+      fill: #ffffff;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    DESAFIO GRATUITO • <span>30 DIAS LIBERADOS</span>
+  </div>
+
+  <div class="container">
+    <div class="badge">Desafio Gratuito • Vagas Limitadas</div>
+    <h1>Teste o <span class="highlight-pink">Tô Me Mexendo</span> por 30 dias gratuitamente e tenha resultados como esses 👇</h1>
+
+    <!-- CARROSSEL DE RESULTADOS NO TOPO -->
+    <div class="section" style="margin-bottom: 22px;">
+      <div class="carousel-hint">👉 Arraste para o lado para ver mais resultados</div>
+      <div class="horizontal-scroll">
+        <div class="ba-card"><img src="antes-depois-1.png" alt="Antes e Depois Tô Me Mexendo 1"></div>
+        <div class="ba-card"><img src="antes-depois-2.png" alt="Antes e Depois Tô Me Mexendo 2" loading="lazy"></div>
+        <div class="ba-card"><img src="antes-depois-3.png" alt="Antes e Depois Tô Me Mexendo 3" loading="lazy"></div>
+        <div class="ba-card"><img src="antes-depois-4.png" alt="Antes e Depois Tô Me Mexendo 4" loading="lazy"></div>
+        <div class="ba-card"><img src="antes-depois-5.png" alt="Antes e Depois Tô Me Mexendo 5" loading="lazy"></div>
+        <div class="ba-card"><img src="antes-depois-6.png" alt="Antes e Depois Tô Me Mexendo 6" loading="lazy"></div>
+      </div>
+    </div>
+
+    <!-- BOTÃO 1 -->
+    <a href="https://wa.me/5511942829387?text=Quero%20o%20desafio%20gratuito%20de%2030%20dias" target="_blank" rel="noopener" class="cta-btn">
+      QUERO O DESAFIO GRATUITO DE 30 DIAS
+    </a>
+    <p class="cta-sub">🎁 Sem cadastrar cartão de crédito • Sem pagar nada</p>
+
+    <!-- COMO FUNCIONA (VÍDEO) -->
+    <div class="section">
+      <h2>Como funciona na prática:</h2>
+      <p class="section-desc">Assista ao vídeo rápido abaixo para ver o app, os treinos e a dieta por dentro:</p>
+
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/t22pvPgqi_o?rel=0&modestbranding=1"
+          title="Como funciona o Tô Me Mexendo"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+          loading="lazy">
+        </iframe>
+      </div>
+      <p class="video-caption">🔊 Toque no vídeo acima para assistir</p>
+    </div>
+
+    <!-- PASSO A PASSO VISUAL PARA SE INSCREVER -->
+    <div class="steps-box">
+      <h2>Como se inscrever no Desafio Gratuito:</h2>
+
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-text">
+          Clica no botão verde aqui da página
+          <span>Leva menos de 10 segundos para iniciar</span>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-text">
+          Vai direto para o WhatsApp
+          <span>Sua mensagem já vai pronta para agilizar seu cadastro</span>
+        </div>
+      </div>
+
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-text">
+          Acesso liberado ao programa por 30 dias
+          <span>Recebe seu acesso para já começar hoje mesmo</span>
+        </div>
+      </div>
+
+      <div class="free-alert">
+        💳 Não precisa cadastrar cartão de crédito nem pagar nada!!<br>É para você conhecer mesmo.
+      </div>
+    </div>
+
+    <!-- BOTÃO 2 -->
+    <a href="https://wa.me/5511942829387?text=Quero%20o%20desafio%20gratuito%20de%2030%20dias" target="_blank" rel="noopener" class="cta-btn">
+      GARANTIR MEUS 30 DIAS GRÁTIS →
+    </a>
+    <p class="cta-sub">📲 Liberação direta pelo WhatsApp</p>
+
+    <!-- ENTREGÁVEIS -->
+    <div class="section">
+      <h2>O que você recebe nos seus 30 dias gratuitos:</h2>
+
+      <div class="deliverable-card">
+        <div class="check-icon">✓</div>
+        <div>
+          <h3>Treino para Casa ou Academia (a partir de 5 min)</h3>
+          <p>Treinos rápidos e eficientes adaptados à sua rotina, sem precisar treinar todo dia.</p>
+        </div>
+      </div>
+
+      <div class="deliverable-card">
+        <div class="check-icon">✓</div>
+        <div>
+          <h3>Dieta Calculada Sem Restrições (Com Sobremesa!)</h3>
+          <p>Cardápio calculado para o seu peso e objetivo, sem terrorismo nutricional.</p>
+        </div>
+      </div>
+
+      <div class="deliverable-card">
+        <div class="check-icon">✓</div>
+        <div>
+          <h3>Nutri e Personal à Disposição no WhatsApp</h3>
+          <p>Precisa trocar um exercício ou ajustar algo na alimentação? Fazemos ajustes individuais para você.</p>
+        </div>
+      </div>
+
+      <div class="deliverable-card">
+        <div class="check-icon">✓</div>
+        <div>
+          <h3>App Exclusivo + Notificações e Grupo</h3>
+          <p>Lembretes diários no celular e grupo ativo de incentivo para você não desistir.</p>
+        </div>
+      </div>
+
+      <div class="deliverable-note">
+        ℹ️ <strong>Importante:</strong> No período gratuito de 30 dias você tem acesso ao programa completo acima (apenas as <em>aulas extras</em> e os <em>prêmios em dinheiro do desafio</em> são exclusivos dos planos VIP ativos).
+      </div>
+    </div>
+
+    <!-- DEPOIMENTOS EM VÍDEO -->
+    <div class="section">
+      <h2>Quem já participou conta como foi:</h2>
+      <div class="carousel-hint">👉 Arraste para o lado e toque para assistir</div>
+
+      <div class="horizontal-scroll">
+        <div class="testimonial-video-card">
+          <span class="testimonial-tag">🍫 -10KGS COMENDO CHOCOLATE TODOS OS DIAS</span>
+          <div class="lite-yt" onclick="loadVideo(this, '1l4r4RO2-ls')">
+            <img src="https://i.ytimg.com/vi/1l4r4RO2-ls/hqdefault.jpg" alt="Depoimento menos 10kg comendo chocolate" loading="lazy">
+            <div class="play-btn"></div>
+          </div>
+        </div>
+
+        <div class="testimonial-video-card">
+          <span class="testimonial-tag">🧠 ELIMINOU A COMPULSÃO EM POUCOS DIAS</span>
+          <div class="lite-yt" onclick="loadVideo(this, '-sVZs6fn_9U')">
+            <img src="https://i.ytimg.com/vi/-sVZs6fn_9U/hqdefault.jpg" alt="Depoimento eliminou compulsão" loading="lazy">
+            <div class="play-btn"></div>
+          </div>
+        </div>
+
+        <div class="testimonial-video-card">
+          <span class="testimonial-tag">⏰ EMAGRECEU TREINANDO EM CASA COM A ROTINA CORRIDA</span>
+          <div class="lite-yt" onclick="loadVideo(this, 'aNnni_RCPYU')">
+            <img src="https://i.ytimg.com/vi/aNnni_RCPYU/hqdefault.jpg" alt="Depoimento rotina corrida" loading="lazy">
+            <div class="play-btn"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRINTS DO INSTAGRAM -->
+    <div class="section">
+      <h2>Comentários reais no Instagram:</h2>
+      <p class="section-desc">Avaliações espontâneas de quem já faz parte do programa.</p>
+
+      <div class="ig-comments-grid">
+        <img src="comentario-1.jpg" alt="Comentário @deborahpripav" class="ig-comment-img" loading="lazy" onerror="this.style.display='none'">
+        <img src="comentario-2.jpg" alt="Comentário @danifonsi_" class="ig-comment-img" loading="lazy" onerror="this.style.display='none'">
+        <img src="comentario-3.jpg" alt="Comentário @ve.neuropsicopedagoga" class="ig-comment-img" loading="lazy" onerror="this.style.display='none'">
+        <img src="comentario-4.jpg" alt="Comentário @daydobscha" class="ig-comment-img" loading="lazy" onerror="this.style.display='none'">
+      </div>
+
+      <div style="text-align: center;">
+        <a href="https://www.instagram.com/tomemexendo/" target="_blank" rel="noopener" class="ig-official-link">
+          <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          Mais avaliações em @tomemexendo
+        </a>
+      </div>
+    </div>
+
+    <!-- E APÓS OS 30 DIAS? + BOTÃO 3 -->
+    <div class="after-trial-box">
+      <h3>E após os 30 dias?</h3>
+      <p>
+        <strong>Caso queira seguir, você recebe uma condição especial para o plano VIP.</strong><br>
+        Não precisa cadastrar cartão de crédito nem pagar nada agora — é para você testar e conhecer na prática!
+      </p>
+
+      <a href="https://wa.me/5511942829387?text=Quero%20o%20desafio%20gratuito%20de%2030%20dias" target="_blank" rel="noopener" class="cta-btn">
+        QUERO O DESAFIO GRATUITO DE 30 DIAS
+      </a>
+    </div>
+  </div>
+
+  <!-- ÍCONE FLUTUANTE DO WHATSAPP -->
+  <a href="https://wa.me/5511942829387?text=Quero%20o%20desafio%20gratuito%20de%2030%20dias" target="_blank" rel="noopener" class="wa-float" aria-label="Quero o desafio gratuito de 30 dias">
+    <svg viewBox="0 0 32 32"><path d="M16 .5C7.44.5.5 7.44.5 16c0 2.74.72 5.41 2.08 7.77L.37 31.63l8.08-2.12A15.43 15.43 0 0 0 16 31.5c8.56 0 15.5-6.94 15.5-15.5S24.56.5 16 .5zm0 28.38c-2.46 0-4.87-.66-6.98-1.91l-.5-.3-4.79 1.26 1.28-4.67-.33-.52A12.82 12.82 0 0 1 3.12 16C3.12 8.9 8.9 3.12 16 3.12S28.88 8.9 28.88 16 23.1 28.88 16 28.88zm7.06-9.64c-.39-.19-2.29-1.13-2.64-1.26-.36-.13-.62-.19-.88.19-.26.39-1 1.26-1.23 1.52-.23.26-.45.29-.84.1-.39-.19-1.64-.6-3.12-1.92-1.15-1.03-1.93-2.3-2.16-2.69-.23-.39-.02-.6.17-.79.18-.17.39-.45.58-.68.19-.23.26-.39.39-.65.13-.26.06-.49-.03-.68-.1-.19-.88-2.11-1.2-2.89-.32-.76-.64-.66-.88-.67h-.75c-.26 0-.68.1-1.03.49-.36.39-1.36 1.33-1.36 3.24 0 1.91 1.39 3.76 1.58 4.02.19.26 2.74 4.18 6.63 5.86.93.4 1.65.64 2.21.82.93.3 1.78.25 2.45.15.75-.11 2.29-.94 2.61-1.84.32-.91.32-1.68.23-1.84-.1-.16-.36-.26-.75-.45z"/></svg>
+  </a>
+
+  <script>
+    function loadVideo(el, videoId) {
+      el.innerHTML = '<iframe src="https://www.youtube.com/embed/' + videoId + '?autoplay=1&rel=0&modestbranding=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+    }
+  </script>
+
+</body>
+</html>
