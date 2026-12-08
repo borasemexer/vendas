@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AchadosFitNaBaixada | Guia Oficial Saúde & Bem-Estar 013</title>
+  <title>AchadosFit | Guia Oficial de Saúde, Treino & Bem-Estar</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -40,7 +40,7 @@
       font-family: 'Montserrat', sans-serif;
     }
 
-    /* Header Compacto */
+    /* Header Limpo (Foco Público Final) */
     header {
       border-bottom: 1px solid var(--border);
       padding: 12px 16px;
@@ -63,7 +63,7 @@
     .brand-title {
       font-family: 'Montserrat', sans-serif;
       font-weight: 900;
-      font-size: 17px;
+      font-size: 19px;
       letter-spacing: -0.5px;
       color: var(--text);
     }
@@ -73,28 +73,25 @@
     }
 
     .brand-sub {
-      font-size: 10.5px;
+      font-size: 11px;
       color: var(--text-muted);
       font-weight: 600;
     }
 
-    .btn-header {
-      background: var(--text);
-      color: #FFF;
-      text-decoration: none;
-      font-size: 11px;
+    .region-pill-header {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      font-size: 11.5px;
       font-weight: 800;
-      padding: 8px 12px;
+      padding: 7px 12px;
       border-radius: 999px;
-      white-space: nowrap;
-      transition: background 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
-    .btn-header:hover {
-      background: var(--pink);
-    }
-
-    /* Letreiro Deslizante (Ticker estilo jornal) */
+    /* Letreiro Deslizante (Categorias do Site) */
     .marquee-wrapper {
       background: var(--text);
       color: #FFFFFF;
@@ -108,8 +105,8 @@
     .marquee-track {
       display: inline-flex;
       align-items: center;
-      gap: 28px;
-      animation: marqueeScroll 26s linear infinite;
+      gap: 26px;
+      animation: marqueeScroll 24s linear infinite;
     }
 
     .marquee-wrapper:hover .marquee-track {
@@ -119,25 +116,17 @@
     .marquee-item {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       font-family: 'Montserrat', sans-serif;
       font-size: 12px;
       font-weight: 800;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
     }
 
     .marquee-dot {
       color: var(--neon);
-      font-size: 14px;
-    }
-
-    .marquee-tag {
-      background: var(--pink);
-      color: #FFF;
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 4px;
+      font-size: 13px;
     }
 
     @keyframes marqueeScroll {
@@ -151,7 +140,7 @@
       padding: 0 14px;
     }
 
-    /* Hero + Validador Enxuto */
+    /* Hero + Validador de 1 Mês Grátis */
     .hero {
       padding: 24px 0 20px;
       text-align: center;
@@ -176,7 +165,6 @@
       margin: 0 auto 18px;
     }
 
-    /* Caixa de Cupom Compacta */
     .voucher-box {
       background: #FFFFFF;
       border: 2px solid var(--text);
@@ -192,14 +180,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
       gap: 8px;
     }
 
     .voucher-title {
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13.5px;
+      line-height: 1.3;
     }
 
     .badge-free {
@@ -210,6 +199,7 @@
       padding: 3px 8px;
       border-radius: 6px;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .voucher-form {
@@ -247,27 +237,6 @@
       white-space: nowrap;
     }
 
-    .demo-codes {
-      margin-top: 8px;
-      font-size: 11px;
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .demo-chip {
-      background: var(--surface);
-      border: 1px dashed #B0B7C3;
-      padding: 2px 7px;
-      border-radius: 5px;
-      font-weight: 700;
-      color: var(--text);
-      cursor: pointer;
-      font-size: 10.5px;
-    }
-
     .voucher-feedback {
       margin-top: 10px;
       padding: 10px 12px;
@@ -291,19 +260,21 @@
       border: 1px solid #FCA5A5;
     }
 
-    /* Busca e Filtros */
+    /* Busca, Seletor de Região e Modalidade */
     .directory-section {
-      padding: 20px 0 32px;
+      padding: 18px 0 32px;
     }
 
     .search-row {
       display: flex;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
     }
 
     .search-bar {
       flex: 2;
+      min-width: 210px;
       position: relative;
     }
 
@@ -331,18 +302,19 @@
       font-size: 14px;
     }
 
-    .city-select {
+    .region-select {
       flex: 1;
-      max-width: 150px;
-      padding: 10px;
-      border: 1.5px solid var(--border);
+      min-width: 165px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--text);
       border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 800;
       font-family: inherit;
-      background: var(--surface);
+      background: #FFFFFF;
       color: var(--text);
       outline: none;
+      cursor: pointer;
     }
 
     /* Abas Horizontais */
@@ -369,6 +341,7 @@
       font-size: 12px;
       cursor: pointer;
       white-space: nowrap;
+      transition: all 0.15s;
     }
 
     .tab-btn.active {
@@ -377,7 +350,7 @@
       border-color: var(--text);
     }
 
-    /* Grid em 2 Colunas (Menos Vertical!) */
+    /* Grid em 2 Colunas (Compacto) */
     .partners-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -386,7 +359,7 @@
 
     @media (min-width: 900px) {
       .partners-grid {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(3, 1fr);
         gap: 16px;
       }
     }
@@ -407,16 +380,10 @@
       border-color: #CBD5E1;
     }
 
-    .card.slot-available {
-      border: 1.5px dashed var(--pink);
-      background: linear-gradient(180deg, #FFFFFF 0%, var(--pink-soft) 100%);
-    }
-
-    /* Imagem leve do card */
     .card-media {
       position: relative;
       width: 100%;
-      height: 105px;
+      height: 112px;
       background: var(--text);
       overflow: hidden;
     }
@@ -428,48 +395,59 @@
       display: block;
     }
 
-    .slot-placeholder-banner {
+    .brand-banner {
       width: 100%;
       height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: linear-gradient(135deg, #111318 0%, #26101E 100%);
-      color: #FFF;
+      padding: 10px;
       text-align: center;
-      padding: 8px;
+      color: #FFFFFF;
     }
 
-    .slot-placeholder-banner span {
+    .brand-banner.tmm {
+      background: linear-gradient(135deg, #0F1115 0%, #2A0819 100%);
+    }
+
+    .brand-banner.personal {
+      background: linear-gradient(135deg, #0F1115 0%, #0A2906 100%);
+    }
+
+    .brand-banner.nutri {
+      background: linear-gradient(135deg, #18181B 0%, #330D22 100%);
+    }
+
+    .brand-banner strong {
       font-family: 'Montserrat', sans-serif;
+      font-size: 14px;
       font-weight: 900;
-      font-size: 12px;
-      color: var(--neon);
-      letter-spacing: 0.5px;
+      letter-spacing: -0.3px;
     }
 
-    .slot-placeholder-banner small {
+    .brand-banner span {
       font-size: 10px;
-      color: #E5E7EB;
+      color: var(--neon);
+      font-weight: 700;
       margin-top: 2px;
+      text-transform: uppercase;
     }
 
     .cat-badge {
       position: absolute;
       top: 8px;
       left: 8px;
-      background: rgba(15, 17, 21, 0.85);
+      background: rgba(15, 17, 21, 0.88);
       color: #FFF;
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 800;
       padding: 3px 7px;
       border-radius: 5px;
       text-transform: uppercase;
-      backdrop-filter: blur(4px);
     }
 
-    .city-badge {
+    .modality-badge {
       position: absolute;
       bottom: 8px;
       right: 8px;
@@ -477,7 +455,7 @@
       color: var(--text);
       font-size: 9.5px;
       font-weight: 800;
-      padding: 2px 6px;
+      padding: 2px 7px;
       border-radius: 4px;
     }
 
@@ -499,10 +477,6 @@
       font-size: 11.5px;
       color: var(--text-muted);
       margin-bottom: 10px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
 
     .benefit-pill {
@@ -516,15 +490,9 @@
       margin-top: auto;
     }
 
-    .slot-available .benefit-pill {
-      background: #FFF;
-      color: var(--pink);
-      border: 1px solid rgba(255, 0, 127, 0.25);
-    }
-
     .btn-card {
       width: 100%;
-      padding: 8px 10px;
+      padding: 9px 10px;
       border-radius: 8px;
       font-size: 11.5px;
       font-weight: 800;
@@ -535,16 +503,56 @@
       background: var(--text);
       color: #FFF;
       display: block;
+      transition: background 0.15s;
     }
 
-    .btn-card.pink {
+    .btn-card:hover {
       background: var(--pink);
     }
 
-    /* Seção Embaixadores em 2 Colunas */
-    .ambassadors-section {
+    /* Blocos de Espaço Reservado (Quando não há itens na região/categoria) */
+    .empty-spaces-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .space-box {
       background: var(--surface);
-      padding: 28px 0;
+      border: 1.5px dashed #CBD5E1;
+      border-radius: var(--radius);
+      padding: 22px 14px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 125px;
+    }
+
+    .space-box .icon {
+      font-size: 20px;
+      margin-bottom: 6px;
+    }
+
+    .space-box h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .space-box p {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Seção Influenciadores */
+    .influencers-section {
+      background: var(--surface);
+      padding: 28px 0 36px;
       border-top: 1px solid var(--border);
     }
 
@@ -562,34 +570,35 @@
       color: var(--text-muted);
     }
 
-    .ambassadors-grid {
+    .influencers-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
 
     @media (min-width: 900px) {
-      .ambassadors-grid {
+      .influencers-grid {
         grid-template-columns: repeat(4, 1fr);
       }
     }
 
-    .amb-card {
+    .inf-card {
       background: #FFFFFF;
       border: 1.5px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px 12px;
+      padding: 16px 12px;
       text-align: center;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
-    .amb-card.open {
-      border: 1.5px dashed var(--neon-dark);
+    .inf-card.placeholder-slot {
+      border: 1.5px dashed #CBD5E1;
+      background: rgba(255, 255, 255, 0.7);
     }
 
-    .amb-avatar {
+    .inf-avatar {
       width: 54px;
       height: 54px;
       border-radius: 50%;
@@ -605,32 +614,32 @@
       border: 2px solid var(--pink);
     }
 
-    .amb-card.open .amb-avatar {
-      background: var(--neon);
-      color: var(--text);
-      border-color: var(--text);
+    .inf-card.placeholder-slot .inf-avatar {
+      background: var(--surface);
+      color: var(--text-muted);
+      border-color: #CBD5E1;
     }
 
-    .amb-handle {
+    .inf-handle {
       font-size: 11.5px;
       font-weight: 800;
       color: var(--pink);
       margin-bottom: 2px;
     }
 
-    .amb-name {
+    .inf-name {
       font-size: 13.5px;
       font-weight: 800;
       margin-bottom: 4px;
     }
 
-    .amb-desc {
+    .inf-desc {
       font-size: 11px;
       color: var(--text-muted);
       margin-bottom: 10px;
     }
 
-    .btn-amb {
+    .btn-inf {
       margin-top: auto;
       width: 100%;
       padding: 8px;
@@ -644,32 +653,13 @@
       cursor: pointer;
     }
 
-    .amb-card.open .btn-amb {
-      background: var(--neon);
-      color: var(--text);
-    }
-
-    /* Rodapé discreto com CTA para lojistas */
     footer {
       text-align: center;
-      padding: 24px 16px;
+      padding: 22px 16px;
       font-size: 12px;
       color: var(--text-muted);
       background: #FFFFFF;
       border-top: 1px solid var(--border);
-    }
-
-    .footer-cta {
-      display: inline-block;
-      margin-bottom: 12px;
-      padding: 10px 18px;
-      background: var(--pink-soft);
-      color: var(--pink);
-      border: 1px solid var(--pink);
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 12px;
-      text-decoration: none;
     }
   </style>
 </head>
@@ -679,292 +669,299 @@
   <header>
     <div class="header-inner">
       <div>
-        <div class="brand-title">AchadosFit<span>NaBaixada</span></div>
-        <div class="brand-sub">Guia Oficial Saúde & Bem-Estar • 013</div>
+        <div class="brand-title">Achados<span>Fit</span></div>
+        <div class="brand-sub">Curadoria de Saúde, Treino & Bem-Estar</div>
       </div>
-      <a href="https://wa.me/5511942829387?text=Oi%20Tainan!%20Vi%20o%20AchadosFitNaBaixada%20e%20quero%20saber%20como%20colocar%20minha%20marca%20l%C3%A1!" target="_blank" class="btn-header">+ Divulgar Marca</a>
+      <div class="region-pill-header" id="activeRegionBadge">🇧🇷 Todo Brasil</div>
     </div>
   </header>
 
-  <!-- Letreiro Deslizante de Marcas (Ticker) -->
-  <div class="marquee-wrapper" aria-label="Marcas em destaque">
+  <!-- Letreiro Deslizante com Categorias -->
+  <div class="marquee-wrapper" aria-label="Categorias do portal">
     <div class="marquee-track">
-      <div class="marquee-item"><span class="marquee-dot">●</span> QUIOSQUE SHAKE B (SANTOS) <span class="marquee-tag">CUPOM: SHAKEB30</span></div>
-      <div class="marquee-item"><span class="marquee-dot">●</span> SUA MARCA AQUI • RESTAURANTE / FIT</div>
-      <div class="marquee-item"><span class="marquee-dot">●</span> D'BOA AÇAÍ & SAUDÁVEIS <span class="marquee-tag">CUPOM: DBOA30</span></div>
-      <div class="marquee-item"><span class="marquee-dot">●</span> SUA LOJA DE SUPLEMENTOS AQUI</div>
-      <div class="marquee-item"><span class="marquee-dot">●</span> ARENA BEACH TENNIS / FUTEVÔLEI • VAGA ABERTA</div>
-      <div class="marquee-item"><span class="marquee-dot">●</span> CLÍNICA DE ESTÉTICA & BEM-ESTAR • VAGA ABERTA</div>
-      <!-- Repetição para loop contínuo perfeito -->
-      <div class="marquee-item"><span class="marquee-dot">●</span> QUIOSQUE SHAKE B (SANTOS) <span class="marquee-tag">CUPOM: SHAKEB30</span></div>
-      <div class="marquee-item"><span class="marquee-dot">●</span> SUA MARCA AQUI • RESTAURANTE / FIT</div>
-      <div class="marquee-item"><span class="marquee-dot">●</span> D'BOA AÇAÍ & SAUDÁVEIS <span class="marquee-tag">CUPOM: DBOA30</span></div>
-      <div class="marquee-item"><span class="marquee-dot">●</span> SUA LOJA DE SUPLEMENTOS AQUI</div>
-      <div class="marquee-item"><span class="marquee-dot">●</span> ARENA BEACH TENNIS / FUTEVÔLEI • VAGA ABERTA</div>
-      <div class="marquee-item"><span class="marquee-dot">●</span> CLÍNICA DE ESTÉTICA & BEM-ESTAR • VAGA ABERTA</div>
+      <div class="marquee-item">RESTAURANTES <span class="marquee-dot">●</span></div>
+      <div class="marquee-item">MODA PRAIA <span class="marquee-dot">●</span></div>
+      <div class="marquee-item">ROUPAS FIT <span class="marquee-dot">●</span></div>
+      <div class="marquee-item">SUPLEMENTOS <span class="marquee-dot">●</span></div>
+      <div class="marquee-item">PERSONAL & NUTRIÇÃO <span class="marquee-dot">●</span></div>
+      <div class="marquee-item">ESTÉTICA & SAÚDE <span class="marquee-dot">●</span></div>
+      <div class="marquee-item">ESPORTES & PRAIA <span class="marquee-dot">●</span></div>
+      <!-- Repetição para loop infinito suave -->
+      <div class="marquee-item">RESTAURANTES <span class="marquee-dot">●</span></div>
+      <div class="marquee-item">MODA PRAIA <span class="marquee-dot">●</span></div>
+      <div class="marquee-item">ROUPAS FIT <span class="marquee-dot">●</span></div>
+      <div class="marquee-item">SUPLEMENTOS <span class="marquee-dot">●</span></div>
+      <div class="marquee-item">PERSONAL & NUTRIÇÃO <span class="marquee-dot">●</span></div>
+      <div class="marquee-item">ESTÉTICA & SAÚDE <span class="marquee-dot">●</span></div>
+      <div class="marquee-item">ESPORTES & PRAIA <span class="marquee-dot">●</span></div>
     </div>
   </div>
 
   <main>
-    <!-- Hero + Resgate de Voucher -->
+    <!-- Hero + Ativação de Voucher -->
     <section class="hero">
       <div class="container">
-        <h1>Os melhores lugares e <span>vantagens fit</span> da Baixada Santista.</h1>
-        <p class="hero-sub">Encontre onde comer bem, treinar na praia e cuidar da saúde em Santos, SV, PG e Guarujá. Ganhou um voucher? Libere seus <strong>30 dias grátis</strong> abaixo.</p>
+        <h1>Os melhores achados <span>saudáveis e fit</span> para a sua região.</h1>
+        <p class="hero-sub">Descubra lojas, alimentação saudável, moda fit e profissionais selecionados perto de você ou com entrega para todo o Brasil.</p>
 
         <div class="voucher-box">
           <div class="voucher-top">
-            <span class="voucher-title">🎟️ Ativar Voucher de Parceiro</span>
-            <span class="badge-free">30 Dias Grátis App</span>
+            <span class="voucher-title">🎟️ Ganhou 1 mês de Tô Me Mexendo? Ative aqui</span>
+            <span class="badge-free">30 Dias Grátis</span>
           </div>
           <form class="voucher-form" onsubmit="handleRedeem(event)">
-            <input type="text" id="couponInput" class="voucher-input" placeholder="Digite o cupom (ex: SHAKEB30)" required />
-            <button type="submit" class="btn-redeem">Resgatar</button>
+            <input type="text" id="couponInput" class="voucher-input" placeholder="Digite seu cupom aqui" required />
+            <button type="submit" class="btn-redeem">Ativar</button>
           </form>
-          <div class="demo-codes">
-            <span>Testar:</span>
-            <span class="demo-chip" onclick="fillCode('SHAKEB30')">SHAKEB30</span>
-            <span class="demo-chip" onclick="fillCode('DBOA30')">DBOA30</span>
-            <span class="demo-chip" onclick="fillCode('TAINAN30')">TAINAN30</span>
-          </div>
           <div id="voucherFeedback" class="voucher-feedback"></div>
         </div>
       </div>
     </section>
 
-    <!-- Vitrine em 2 Colunas -->
+    <!-- Busca + Seletor de Região + Vitrine -->
     <section class="directory-section">
       <div class="container">
         <div class="search-row">
           <div class="search-bar">
             <span class="search-icon">🔍</span>
-            <input type="text" id="searchInput" onkeyup="filterPartners()" placeholder="Buscar restaurante, suplementos, estética, praia..." />
+            <input type="text" id="searchInput" onkeyup="renderDirectory()" placeholder="Buscar loja, suplementos, nutrição, treino..." />
           </div>
-          <select id="cityFilter" class="city-select" onchange="filterPartners()">
-            <option value="all">Toda Baixada</option>
-            <option value="Santos">Santos</option>
-            <option value="São Vicente">São Vicente</option>
-            <option value="Praia Grande">Praia Grande</option>
-            <option value="Guarujá">Guarujá</option>
+          <select id="regionSelect" class="region-select" onchange="handleRegionChange()">
+            <option value="Brasil">🇧🇷 Todo Brasil</option>
+            <option value="Santos">📍 Santos</option>
+            <option value="São Vicente">📍 São Vicente</option>
+            <option value="Praia Grande">📍 Praia Grande</option>
+            <option value="Guarujá">📍 Guarujá</option>
+            <option value="São Paulo">📍 São Paulo</option>
+            <option value="Campinas">📍 Campinas</option>
+            <option value="Porto Seguro">📍 Porto Seguro</option>
+            <option value="Belo Horizonte">📍 Belo Horizonte</option>
+            <option value="Rio de Janeiro">📍 Rio de Janeiro</option>
+            <option value="Curitiba">📍 Curitiba</option>
           </select>
         </div>
 
-        <!-- Abas -->
+        <!-- Abas de Modalidade e Categorias -->
         <div class="tabs-wrapper">
-          <button class="tab-btn active" onclick="setCategory('all', this)">Todos</button>
-          <button class="tab-btn" onclick="setCategory('restaurante', this)">🥗 Restaurantes</button>
-          <button class="tab-btn" onclick="setCategory('suplementos', this)">🛒 Suplementos & Mercado</button>
-          <button class="tab-btn" onclick="setCategory('praia', this)">🏖️ Esportes & Praia</button>
-          <button class="tab-btn" onclick="setCategory('estetica', this)">✨ Estética & Saúde</button>
+          <button class="tab-btn active" onclick="setFilter('all', this)">Todos</button>
+          <button class="tab-btn" onclick="setFilter('entrega_brasil', this)">📦 Entrega para todo Brasil</button>
+          <button class="tab-btn" onclick="setFilter('loja_fisica', this)">🏪 Loja Física</button>
+          <button class="tab-btn" onclick="setFilter('servico_online', this)">💻 Serviço Online</button>
+          <button class="tab-btn" onclick="setFilter('restaurante', this)">🥗 Restaurantes</button>
+          <button class="tab-btn" onclick="setFilter('suplementos', this)">💊 Suplementos</button>
+          <button class="tab-btn" onclick="setFilter('moda', this)">👙 Moda Praia & Fit</button>
         </div>
 
-        <!-- Grid 2 Colunas -->
-        <div class="partners-grid" id="partnersGrid"></div>
+        <!-- Conteúdo Dinâmico da Vitrine -->
+        <div id="directoryContainer"></div>
       </div>
     </section>
 
-    <!-- Embaixadores em 2 Colunas -->
-    <section class="ambassadors-section">
+    <!-- Seção Influenciadores -->
+    <section class="influencers-section">
       <div class="container">
         <div class="section-header-compact">
-          <h2>Embaixadores AchadosFit 013</h2>
-          <p>Quem treina, testa os achados da região e libera cupons exclusivos.</p>
+          <h2>Influenciadores & Criadores</h2>
+          <p id="influencersSubtitle">Quem indica os melhores achados e compartilha rotina saudável na sua região.</p>
         </div>
 
-        <div class="ambassadors-grid">
-          <div class="amb-card open">
-            <div class="amb-avatar">+@</div>
-            <div class="amb-handle">@seu_instagram_aqui</div>
-            <div class="amb-name">Embaixador(a) Santos</div>
-            <p class="amb-desc">Seu perfil em destaque + cupom exclusivo para seus seguidores.</p>
-            <a href="https://wa.me/5511942829387?text=Oi%20Tainan!%20Quero%20ser%20Embaixador(a)%20do%20AchadosFitNaBaixada!" target="_blank" class="btn-amb">Quero ser Embaixador</a>
-          </div>
-
-          <div class="amb-card">
-            <div class="amb-avatar">TR</div>
-            <div class="amb-handle">@tomemexendo</div>
-            <div class="amb-name">Tainan Rodrigues</div>
-            <p class="amb-desc">Criador do Tô Me Mexendo. Treino e dieta sem radicalismo.</p>
-            <button onclick="fillCode('TAINAN30')" class="btn-amb">Cupom: TAINAN30</button>
-          </div>
-
-          <div class="amb-card open">
-            <div class="amb-avatar">+@</div>
-            <div class="amb-handle">@seu_perfil_013</div>
-            <div class="amb-name">Embaixador(a) SV / PG</div>
-            <p class="amb-desc">Produz conteúdo fitness ou na praia? Garanta sua vaga.</p>
-            <a href="https://wa.me/5511942829387?text=Oi%20Tainan!%20Tenho%20interesse%20na%20vaga%20de%20Embaixador%20do%20AchadosFitNaBaixada!" target="_blank" class="btn-amb">Candidatar meu @</a>
-          </div>
-
-          <div class="amb-card open">
-            <div class="amb-avatar">+@</div>
-            <div class="amb-handle">@influencer_guaruja</div>
-            <div class="amb-name">Embaixador(a) Guarujá</div>
-            <p class="amb-desc">Presenteie sua audiência com 30 dias grátis no app.</p>
-            <a href="https://wa.me/5511942829387?text=Oi%20Tainan!%20Quero%20ser%20Embaixador%20no%20Guaruj%C3%A1!" target="_blank" class="btn-amb">Garantir vaga</a>
-          </div>
-        </div>
+        <div id="influencersContainer"></div>
       </div>
     </section>
   </main>
 
   <footer>
-    <a href="https://wa.me/5511942829387?text=Oi%20Tainan!%20Tenho%20uma%20empresa%20na%20Baixada%20e%20quero%20ser%20parceiro%20do%20AchadosFitNaBaixada!" target="_blank" class="footer-cta">
-      🏪 Tem um negócio saudável na Baixada? Coloque sua marca aqui
-    </a>
-    <div><strong>AchadosFitNaBaixada</strong> • Iniciativa <strong>Tô Me Mexendo</strong></div>
+    <strong>AchadosFit</strong> • Curadoria Oficial de Saúde e Bem-Estar
   </footer>
 
   <script>
+    // Parceiros Oficiais Ativos
     const partnersData = [
       {
         id: 1,
-        slot: false,
-        category: 'restaurante',
-        categoryLabel: 'Restaurante',
-        city: 'Santos',
-        image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=400&q=70',
-        name: 'Quiosque Shake B',
-        description: 'Shakes proteicos, açaí zero e opções leves na orla de Santos.',
-        benefit: '🎟️ Voucher 30 dias grátis no balcão',
-        coupon: 'SHAKEB30'
+        name: 'Tô Me Mexendo',
+        subtitle: 'App Oficial de Treino & Dieta',
+        bannerClass: 'tmm',
+        category: 'servico_online',
+        tags: ['servico_online', 'entrega_brasil'],
+        modalityLabel: 'Serviço Online',
+        region: 'Brasil', // Disponível nacionalmente
+        description: 'Treinos para casa ou academia, plano alimentar personalizado, desafios e suporte diário para criar constância.',
+        benefit: '✨ 3 treinos na semana + dieta flexível com doce todo dia',
+        ctaText: 'Conhecer o Programa',
+        ctaLink: 'https://www.tomemexendo.com.br'
       },
       {
         id: 2,
-        slot: true,
-        category: 'suplementos',
-        categoryLabel: 'Suplementos',
-        city: 'Santos',
-        image: '',
-        name: 'SUA LOJA AQUI',
-        description: 'Espaço para loja de suplementos ou produtos naturais.',
-        benefit: '✨ Destaque oficial + cupom exclusivo',
-        coupon: ''
+        name: 'Personal Online Tainan',
+        subtitle: 'Consultoria de Treino Individual',
+        bannerClass: 'personal',
+        category: 'servico_online',
+        tags: ['servico_online', 'entrega_brasil'],
+        modalityLabel: 'Serviço Online',
+        region: 'Brasil',
+        description: 'Planejamento de treinos individualizado adaptado à sua rotina, objetivo e nível, em casa ou na academia.',
+        benefit: '💪 Acompanhamento direto e ajustes periódicos',
+        ctaText: 'Falar no WhatsApp',
+        ctaLink: 'https://wa.me/5511942829387?text=Oi%20Tainan!%20Vi%20seu%20perfil%20no%20AchadosFit%20e%20quero%20saber%20sobre%20a%20consultoria%20de%20treino%20online!'
       },
       {
         id: 3,
-        slot: true,
-        category: 'estetica',
-        categoryLabel: 'Estética & Saúde',
-        city: 'São Vicente',
-        image: '',
-        name: 'SUA CLÍNICA AQUI',
-        description: 'Massagem esportiva, estética corporal, fisio ou nutrição.',
-        benefit: '✨ Destaque oficial + cupom exclusivo',
-        coupon: ''
-      },
-      {
-        id: 4,
-        slot: true,
-        category: 'praia',
-        categoryLabel: 'Futevôlei / Praia',
-        city: 'Santos',
-        image: '',
-        name: 'SUA ARENA AQUI',
-        description: 'Futevôlei, Beach Tennis, Funcional na areia ou Canoa.',
-        benefit: '✨ Destaque oficial + cupom exclusivo',
-        coupon: ''
-      },
-      {
-        id: 5,
-        slot: false,
-        category: 'restaurante',
-        categoryLabel: 'Restaurante',
-        city: 'Praia Grande',
-        image: 'https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=400&q=70',
-        name: "D'Boa Açaí & Fit",
-        description: 'Açaí natural, cremes proteicos e lanches pós-treino.',
-        benefit: '🎟️ Ganhe voucher na compra do combo',
-        coupon: 'DBOA30'
-      },
-      {
-        id: 6,
-        slot: true,
-        category: 'suplementos',
-        categoryLabel: 'Mercado Fit',
-        city: 'Guarujá',
-        image: '',
-        name: 'SUA MARCA AQUI',
-        description: 'Empório saudável, marmitaria fit ou moda praia/fitness.',
-        benefit: '✨ Destaque oficial + cupom exclusivo',
-        coupon: ''
+        name: 'Nutricionista Letícia Costa',
+        subtitle: 'Atendimento Nutricional Online',
+        bannerClass: 'nutri',
+        category: 'servico_online',
+        tags: ['servico_online', 'entrega_brasil'],
+        modalityLabel: 'Serviço Online',
+        region: 'Brasil',
+        description: 'Plano alimentar individualizado sem terrorismos nutricionais, focado em emagrecimento, definição e saúde.',
+        benefit: '🥗 Consulta online com cardápio prático para o dia a dia',
+        ctaText: 'Agendar Consulta',
+        ctaLink: 'https://wa.me/5511942829387?text=Oi!%20Vi%20o%20perfil%20da%20Nutricionista%20Let%C3%ADcia%20Costa%20no%20AchadosFit%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es!'
       }
     ];
 
+    // Influenciadores Ativos
+    const influencersData = [
+      {
+        initials: 'TR',
+        handle: '@tainantomemexendo',
+        name: 'Tainan Rodrigues',
+        region: 'Brasil',
+        bio: 'Constância sem radicalismo: treino, alimentação prática e hábitos reais.',
+        link: 'https://instagram.com/tainantomemexendo'
+      }
+    ];
+
+    // Cupons válidos para ativação
     const validCoupons = {
-      'SHAKEB30': 'Quiosque Shake B (Santos)',
-      'DBOA30': "D'Boa Açaí (Baixada Santista)",
-      'TAINAN30': 'Tainan Rodrigues (@tainantomemexendo)'
+      'TAINAN30': 'Tainan Rodrigues (@tainantomemexendo)',
+      'LETICIA30': 'Nutricionista Letícia Costa',
+      'TMM30': 'Tô Me Mexendo Oficial',
+      'ACHADOS30': 'Portal AchadosFit'
     };
 
-    let currentCategory = 'all';
+    let currentFilter = 'all';
 
-    function renderPartners() {
-      const grid = document.getElementById('partnersGrid');
+    function handleRegionChange() {
+      const select = document.getElementById('regionSelect');
+      const badge = document.getElementById('activeRegionBadge');
+      const region = select.value;
+      badge.textContent = region === 'Brasil' ? '🇧🇷 Todo Brasil' : `📍 ${region}`;
+      renderDirectory();
+      renderInfluencers();
+    }
+
+    function setFilter(filterKey, btn) {
+      currentFilter = filterKey;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderDirectory();
+    }
+
+    function renderDirectory() {
+      const container = document.getElementById('directoryContainer');
       const searchText = document.getElementById('searchInput').value.toLowerCase().trim();
-      const selectedCity = document.getElementById('cityFilter').value;
+      const selectedRegion = document.getElementById('regionSelect').value;
 
       const filtered = partnersData.filter(item => {
-        const matchCat = currentCategory === 'all' || item.category === currentCategory;
-        const matchCity = selectedCity === 'all' || item.city === selectedCity;
+        // Quando está em "Todo Brasil", mostra os nacionais.
+        // Quando seleciona uma cidade específica, mostra apenas os cadastrados naquela cidade específica (deixando vazio se ainda não houver loja local).
+        const matchRegion = selectedRegion === 'Brasil'
+          ? item.region === 'Brasil'
+          : item.region === selectedRegion;
+
+        const matchFilter = currentFilter === 'all' || item.tags.includes(currentFilter);
+
         const matchSearch = !searchText ||
           item.name.toLowerCase().includes(searchText) ||
           item.description.toLowerCase().includes(searchText) ||
-          item.categoryLabel.toLowerCase().includes(searchText) ||
-          item.city.toLowerCase().includes(searchText);
-        return matchCat && matchCity && matchSearch;
+          item.modalityLabel.toLowerCase().includes(searchText);
+
+        return matchRegion && matchFilter && matchSearch;
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 24px; font-size: 13px; color: #5A606E;">Nenhum achado encontrado com esse filtro.</div>`;
+        container.innerHTML = `
+          <div class="empty-spaces-grid">
+            <div class="space-box">
+              <div class="icon">🏪</div>
+              <h4>Espaço para lojas</h4>
+              <p>Em breve novos achados selecionados para ${selectedRegion === 'Brasil' ? 'esta categoria' : selectedRegion}.</p>
+            </div>
+            <div class="space-box">
+              <div class="icon">🎟️</div>
+              <h4>Espaço para vouchers e descontos</h4>
+              <p>Benefícios exclusivos e cupons locais em atualização.</p>
+            </div>
+          </div>
+        `;
         return;
       }
 
-      grid.innerHTML = filtered.map(item => `
-        <article class="card ${item.slot ? 'slot-available' : ''}">
-          <div class="card-media">
-            ${item.image ? `
-              <img src="${item.image}" alt="${item.name}" loading="lazy" />
-            ` : `
-              <div class="slot-placeholder-banner">
-                <span>+ SUA MARCA AQUI</span>
-                <small>Espaço disponível (${item.categoryLabel})</small>
+      container.innerHTML = `
+        <div class="partners-grid">
+          ${filtered.map(item => `
+            <article class="card">
+              <div class="card-media">
+                <div class="brand-banner ${item.bannerClass}">
+                  <strong>${item.name}</strong>
+                  <span>${item.subtitle}</span>
+                </div>
+                <span class="cat-badge">${item.modalityLabel}</span>
+                <span class="modality-badge">${item.region === 'Brasil' ? '🇧🇷 Nacional' : '📍 ' + item.region}</span>
               </div>
-            `}
-            <span class="cat-badge">${item.categoryLabel}</span>
-            <span class="city-badge">📍 ${item.city}</span>
+
+              <div class="card-body">
+                <h3>${item.name}</h3>
+                <p>${item.description}</p>
+                <div class="benefit-pill">${item.benefit}</div>
+                <a href="${item.ctaLink}" target="_blank" class="btn-card">${item.ctaText}</a>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderInfluencers() {
+      const container = document.getElementById('influencersContainer');
+      const selectedRegion = document.getElementById('regionSelect').value;
+
+      const filteredInf = influencersData.filter(inf =>
+        selectedRegion === 'Brasil' ? inf.region === 'Brasil' : inf.region === selectedRegion
+      );
+
+      if (filteredInf.length === 0) {
+        container.innerHTML = `
+          <div class="space-box" style="width: 100%;">
+            <div class="icon">✨</div>
+            <h4>Espaço para influenciadores</h4>
+            <p>Criadores de conteúdo fitness e bem-estar de ${selectedRegion} aparecerão aqui.</p>
           </div>
+        `;
+        return;
+      }
 
-          <div class="card-body">
-            <h3>${item.name}</h3>
-            <p>${item.description}</p>
-            <div class="benefit-pill">${item.benefit}</div>
-            ${item.slot ? `
-              <a href="https://wa.me/5511942829387?text=Oi%20Tainan!%20Vi%20a%20vaga%20de%20'${encodeURIComponent(item.categoryLabel)}'%20no%20AchadosFitNaBaixada%20e%20quero%20reservar%20para%20minha%20marca!" target="_blank" class="btn-card pink">Reservar Vaga</a>
-            ` : `
-              <button class="btn-card" onclick="fillCode('${item.coupon}')">Cupom: ${item.coupon}</button>
-            `}
+      container.innerHTML = `
+        <div class="influencers-grid">
+          ${filteredInf.map(inf => `
+            <div class="inf-card">
+              <div class="inf-avatar">${inf.initials}</div>
+              <div class="inf-handle">${inf.handle}</div>
+              <div class="inf-name">${inf.name}</div>
+              <p class="inf-desc">${inf.bio}</p>
+              <a href="${inf.link}" target="_blank" class="btn-inf">Ver Perfil</a>
+            </div>
+          `).join('')}
+          <div class="inf-card placeholder-slot">
+            <div class="inf-avatar">+</div>
+            <div class="inf-handle" style="color:#5A606E;">Em breve</div>
+            <div class="inf-name">Espaço para influenciadores</div>
+            <p class="inf-desc">Novos perfis da curadoria AchadosFit em atualização.</p>
           </div>
-        </article>
-      `).join('');
-    }
-
-    function setCategory(cat, btn) {
-      currentCategory = cat;
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderPartners();
-    }
-
-    function filterPartners() {
-      renderPartners();
-    }
-
-    function fillCode(code) {
-      const input = document.getElementById('couponInput');
-      input.value = code;
-      input.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      input.focus();
+        </div>
+      `;
     }
 
     function handleRedeem(event) {
@@ -973,21 +970,23 @@
       const feedback = document.getElementById('voucherFeedback');
 
       if (validCoupons[rawCode]) {
-        const partnerName = validCoupons[rawCode];
+        const originName = validCoupons[rawCode];
         feedback.className = 'voucher-feedback success';
-        feedback.innerHTML = `✅ Cupom <strong>${rawCode}</strong> (${partnerName}) validado! Abrindo WhatsApp...`;
+        feedback.innerHTML = `✅ Cupom <strong>${rawCode}</strong> validado! Redirecionando para ativar seu 1 mês de Tô Me Mexendo...`;
 
-        const msg = encodeURIComponent(`Oi Tainan! Resgatei meu voucher de 30 dias grátis no AchadosFitNaBaixada com o cupom ${rawCode} (${partnerName})!`);
+        const msg = encodeURIComponent(`Oi! Ganhei 1 mês de Tô Me Mexendo pelo AchadosFit com o cupom ${rawCode} (${originName}) e quero ativar meu acesso!`);
         setTimeout(() => {
           window.open(`https://wa.me/5511942829387?text=${msg}`, '_blank');
         }, 800);
       } else {
         feedback.className = 'voucher-feedback error';
-        feedback.innerHTML = `❌ Cupom "${rawCode}" não encontrado. Teste com SHAKEB30 ou DBOA30.`;
+        feedback.innerHTML = `❌ Cupom "${rawCode}" não encontrado. Confira se digitou corretamente.`;
       }
     }
 
-    renderPartners();
+    // Inicializa
+    renderDirectory();
+    renderInfluencers();
   </script>
 </body>
 </html>
