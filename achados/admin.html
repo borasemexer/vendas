@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin • AchadosFit</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #F4F5F7;
+      --card: #FFFFFF;
+      --text: #0F1115;
+      --muted: #5A606E;
+      --pink: #FF007F;
+      --neon: #39FF14;
+      --border: #E5E7EB;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--bg); color: var(--text); padding-bottom: 40px; }
+    h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
+
+    header {
+      background: var(--text); color: #FFF; padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 50;
+    }
+    header span { color: var(--pink); }
+    .btn-out { background: #262A34; color: #FFF; border: none; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+    /* Login */
+    .login-box {
+      max-width: 380px; margin: 60px auto; background: var(--card);
+      padding: 24px; border-radius: 16px; border: 1.5px solid var(--border); text-align: center;
+    }
+    .login-box h2 { margin-bottom: 8px; font-size: 20px; }
+    .login-box p { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border: 1.5px solid var(--border);
+      border-radius: 10px; font-family: inherit; font-size: 14px; margin-bottom: 10px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--pink); }
+
+    .btn {
+      width: 100%; padding: 12px; border: none; border-radius: 10px;
+      background: var(--pink); color: #FFF; font-family: 'Montserrat', sans-serif;
+      font-weight: 800; font-size: 14px; cursor: pointer;
+    }
+    .btn-dark { background: var(--text); }
+
+    /* Abas */
+    .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
+    .tab {
+      flex: 1; padding: 10px; border-radius: 10px; border: 1.5px solid var(--border);
+      background: #FFF; font-weight: 800; font-size: 12.5px; cursor: pointer; text-align: center;
+    }
+    .tab.active { background: var(--text); color: #FFF; border-color: var(--text); }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .box {
+      background: var(--card); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 16px; margin-bottom: 16px;
+    }
+    .box h3 { font-size: 15px; margin-bottom: 12px; }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    /* Lista de itens */
+    .item-card {
+      background: #FFF; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .item-card.off { opacity: 0.55; }
+    .item-info h4 { font-size: 14px; font-weight: 800; }
+    .item-info p { font-size: 12px; color: var(--muted); }
+    .badge {
+      display: inline-block; font-size: 10.5px; font-weight: 800; padding: 2px 7px;
+      border-radius: 5px; background: #EEF2FF; color: #1E40AF; margin-top: 4px;
+    }
+    .badge.clicks { background: rgba(57,255,20,0.2); color: #0B4F03; }
+
+    .actions { display: flex; gap: 6px; }
+    .btn-sm {
+      padding: 6px 10px; border-radius: 7px; border: none; font-size: 11px;
+      font-weight: 800; cursor: pointer; background: var(--text); color: #FFF;
+    }
+    .btn-sm.del { background: #FEE2E2; color: #991B1B; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div><strong>Admin • Achados<span>Fit</span></strong></div>
+    <button class="btn-out" id="btnLogout" style="display:none;" onclick="logout()">Sair</button>
+  </header>
+
+  <!-- Tela de Login -->
+  <div class="container" id="loginView">
+    <div class="login-box">
+      <h2>Acesso Restrito</h2>
+      <p>Digite a senha administrativa do AchadosFit</p>
+      <form onsubmit="fazerLogin(event)">
+        <input type="password" id="senhaInput" placeholder="Senha do Admin" required />
+        <button type="submit" class="btn">Entrar</button>
+      </form>
+      <p id="loginErro" style="color:#DC2626; margin-top:10px; font-weight:700;"></p>
+    </div>
+  </div>
+
+  <!-- Painel Principal -->
+  <div class="container" id="adminView" style="display:none;">
+    <div class="tabs">
+      <button class="tab active" onclick="mudarAba('parceiros', this)">🏪 Empresas</button>
+      <button class="tab" onclick="mudarAba('influencers', this)">✨ Influencers</button>
+      <button class="tab" onclick="mudarAba('cupons', this)">🎟️ Cupons</button>
+    </div>
+
+    <!-- ABA EMPRESAS -->
+    <div id="aba-parceiros" class="panel active">
+      <div class="box">
+        <h3>+ Cadastrar Nova Empresa / Loja</h3>
+        <form onsubmit="salvarParceiro(event)">
+          <input type="text" id="pNome" placeholder="Nome da Empresa (ex: Shake B)" required />
+          <input type="text" id="pSub" placeholder="Subtítulo curto (ex: Shakes & Açaí)" />
+          <div class="row-2">
+            <select id="pRegiao">
+              <option value="Brasil">🇧🇷 Todo Brasil</option>
+              <option value="Santos">Santos</option>
+              <option value="São Vicente">São Vicente</option>
+              <option value="Praia Grande">Praia Grande</option>
+              <option value="Guarujá">Guarujá</option>
+              <option value="São Paulo">São Paulo</option>
+              <option value="Campinas">Campinas</option>
+              <option value="Porto Seguro">Porto Seguro</option>
+              <option value="Belo Horizonte">Belo Horizonte</option>
+              <option value="Rio de Janeiro">Rio de Janeiro</option>
+              <option value="Curitiba">Curitiba</option>
+            </select>
+            <select id="pModalidade">
+              <option value="Loja Física">Loja Física</option>
+              <option value="Entrega para todo Brasil">Entrega para todo Brasil</option>
+              <option value="Serviço Online">Serviço Online</option>
+            </select>
+          </div>
+          <select id="pCategoria">
+            <option value="restaurante">Categoria: Restaurantes</option>
+            <option value="suplementos">Categoria: Suplementos</option>
+            <option value="moda">Categoria: Moda Praia & Fit</option>
+            <option value="servico_online">Categoria: Serviço Online</option>
+          </select>
+          <input type="text" id="pBeneficio" placeholder="Benefício (ex: 🎟️ 10% OFF ou Voucher 30 dias)" />
+          <textarea id="pDesc" rows="2" placeholder="Descrição rápida do que oferecem"></textarea>
+          <input type="url" id="pImagem" placeholder="Link da foto/logo (opcional)" />
+          <input type="text" id="pCtaTexto" value="Conhecer / WhatsApp" placeholder="Texto do botão" />
+          <input type="url" id="pCtaLink" placeholder="Link WhatsApp ou Instagram da loja" required />
+          <button type="submit" class="btn">Publicar no Site</button>
+        </form>
+      </div>
+
+      <h3 style="font-size:15px; margin-bottom:10px;">Empresas Cadastradas</h3>
+      <div id="listaParceiros">Carregando...</div>
+    </div>
+
+    <!-- ABA INFLUENCIADORES -->
+    <div id="aba-influencers" class="panel">
+      <div class="box">
+        <h3>+ Cadastrar Influenciador</h3>
+        <form onsubmit="salvarInfluencer(event)">
+          <input type="text" id="iNome" placeholder="Nome (ex: Bia Silva)" required />
+          <input type="text" id="iArroba" placeholder="Instagram (ex: @biasilva)" required />
+          <select id="iRegiao">
+            <option value="Brasil">🇧🇷 Todo Brasil</option>
+            <option value="Santos">Santos</option>
+            <option value="São Vicente">São Vicente</option>
+            <option value="Praia Grande">Praia Grande</option>
+            <option value="Guarujá">Guarujá</option>
+            <option value="São Paulo">São Paulo</option>
+            <option value="Campinas">Campinas</option>
+            <option value="Porto Seguro">Porto Seguro</option>
+            <option value="Belo Horizonte">Belo Horizonte</option>
+            <option value="Rio de Janeiro">Rio de Janeiro</option>
+            <option value="Curitiba">Curitiba</option>
+          </select>
+          <textarea id="iBio" rows="2" placeholder="Bio curta (ex: Treino, praia e estilo de vida saudável)"></textarea>
+          <input type="url" id="iLink" placeholder="Link do Instagram (https://instagram.com/...)" required />
+          <button type="submit" class="btn">Salvar Influenciador</button>
+        </form>
+      </div>
+
+      <h3 style="font-size:15px; margin-bottom:10px;">Influenciadores Ativos</h3>
+      <div id="listaInfluencers">Carregando...</div>
+    </div>
+
+    <!-- ABA CUPONS & MÉTRICAS -->
+    <div id="aba-cupons" class="panel">
+      <div class="box">
+        <h3>📊 Resgates por Cupom</h3>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">
+          Lembrete: qualquer cupom terminado em <strong>30</strong> (ex: <code>BIA30</code>) funciona automaticamente e aparece aqui assim que o primeiro cliente usar!
+        </p>
+        <div id="listaCupons">Carregando...</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'COLOQUE_SUA_URL_AQUI';
+    const SUPABASE_ANON_KEY = 'COLOQUE_SUA_ANON_KEY_AQUI';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    let adminSenha = localStorage.getItem('achados_admin_pwd') || '';
+
+    async function chamarAdmin(acao, dados = {}) {
+      const { data, error } = await sb.rpc('admin_achados_acao', {
+        p_senha: adminSenha,
+        p_acao: acao,
+        p_dados: dados
+      });
+      if (error) return { ok: false, erro: error.message };
+      return data;
+    }
+
+    async function fazerLogin(e) {
+      if (e) e.preventDefault();
+      const input = document.getElementById('senhaInput');
+      if (input.value) adminSenha = input.value.trim();
+
+      const res = await chamarAdmin('listar');
+      if (!res || !res.ok) {
+        document.getElementById('loginErro').textContent = res?.erro || 'Senha incorreta.';
+        localStorage.removeItem('achados_admin_pwd');
+        return;
+      }
+
+      localStorage.setItem('achados_admin_pwd', adminSenha);
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('adminView').style.display = 'block';
+      document.getElementById('btnLogout').style.display = 'inline-block';
+      renderDados(res);
+    }
+
+    function logout() {
+      localStorage.removeItem('achados_admin_pwd');
+      location.reload();
+    }
+
+    function mudarAba(nome, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('aba-' + nome).classList.add('active');
+    }
+
+    function renderDados(res) {
+      const pDiv = document.getElementById('listaParceiros');
+      pDiv.innerHTML = res.parceiros.map(p => `
+        <div class="item-card ${p.ativo ? '' : 'off'}">
+          <div class="item-info">
+            <h4>${p.nome}</h4>
+            <p>${p.regiao} • ${p.modalidade}</p>
+            <span class="badge clicks">👆 ${p.cliques || 0} cliques</span>
+            <span class="badge">${p.ativo ? 'Ativo' : 'Pausado'}</span>
+          </div>
+          <div class="actions">
+            <button class="btn-sm" onclick="toggleParceiro(${p.id})">${p.ativo ? 'Pausar' : 'Ativar'}</button>
+            <button class="btn-sm del" onclick="delParceiro(${p.id})">X</button>
+          </div>
+        </div>
+      `).join('') || '<p style="font-size:13px;color:#666;">Nenhuma empresa ainda.</p>';
+
+      const iDiv = document.getElementById('listaInfluencers');
+      iDiv.innerHTML = res.influenciadores.map(i => `
+        <div class="item-card">
+          <div class="item-info">
+            <h4>${i.nome} (${i.arroba})</h4>
+            <p>Região: ${i.regiao}</p>
+          </div>
+          <div class="actions">
+            <button class="btn-sm del" onclick="delInfluencer(${i.id})">Excluir</button>
+          </div>
+        </div>
+      `).join('') || '<p style="font-size:13px;color:#666;">Nenhum influenciador ainda.</p>';
+
+      const cDiv = document.getElementById('listaCupons');
+      cDiv.innerHTML = res.cupons.map(c => `
+        <div class="item-card">
+          <div class="item-info">
+            <h4>🎟️ ${c.codigo}</h4>
+            <p>${c.parceiro_nome}</p>
+          </div>
+          <div>
+            <span class="badge clicks">${c.usos_atuais} resgates</span>
+          </div>
+        </div>
+      `).join('') || '<p style="font-size:13px;color:#666;">Nenhum cupom usado ainda.</p>';
+    }
+
+    async function salvarParceiro(e) {
+      e.preventDefault();
+      const mod = document.getElementById('pModalidade').value;
+      const cat = document.getElementById('pCategoria').value;
+      const tags = [cat];
+      if (mod === 'Loja Física') tags.push('loja_fisica');
+      if (mod === 'Serviço Online') tags.push('servico_online');
+      if (mod === 'Entrega para todo Brasil') tags.push('entrega_brasil');
+
+      await chamarAdmin('add_parceiro', {
+        nome: document.getElementById('pNome').value,
+        subtitulo: document.getElementById('pSub').value,
+        regiao: document.getElementById('pRegiao').value,
+        modalidade: mod,
+        tags: tags,
+        beneficio: document.getElementById('pBeneficio').value,
+        descricao: document.getElementById('pDesc').value,
+        imagem_url: document.getElementById('pImagem').value,
+        cta_texto: document.getElementById('pCtaTexto').value,
+        cta_link: document.getElementById('pCtaLink').value
+      });
+      e.target.reset();
+      fazerLogin();
+    }
+
+    async function toggleParceiro(id) {
+      await chamarAdmin('toggle_parceiro', { id });
+      fazerLogin();
+    }
+
+    async function delParceiro(id) {
+      if (!confirm('Excluir esta empresa?')) return;
+      await chamarAdmin('del_parceiro', { id });
+      fazerLogin();
+    }
+
+    async function salvarInfluencer(e) {
+      e.preventDefault();
+      await chamarAdmin('add_influenciador', {
+        nome: document.getElementById('iNome').value,
+        arroba: document.getElementById('iArroba').value,
+        regiao: document.getElementById('iRegiao').value,
+        bio: document.getElementById('iBio').value,
+        link_perfil: document.getElementById('iLink').value
+      });
+      e.target.reset();
+      fazerLogin();
+    }
+
+    async function delInfluencer(id) {
+      if (!confirm('Excluir este influenciador?')) return;
+      await chamarAdmin('del_influenciador', { id });
+      fazerLogin();
+    }
+
+    if (adminSenha) fazerLogin();
+  </script>
+</body>
+</html>
