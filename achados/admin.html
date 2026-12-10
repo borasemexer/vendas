@@ -49,6 +49,11 @@
       background: var(--pink); color: #FFF; font-family: 'Montserrat', sans-serif;
       font-weight: 800; font-size: 14px; cursor: pointer;
     }
+    .btn-cancel {
+      width: 100%; padding: 10px; border: 1.5px solid var(--border); border-radius: 10px;
+      background: #FFF; color: var(--text); font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: 13px; cursor: pointer; margin-top: 8px;
+    }
 
     /* Abas */
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
@@ -65,6 +70,7 @@
       background: var(--card); border: 1.5px solid var(--border);
       border-radius: 14px; padding: 16px; margin-bottom: 16px;
     }
+    .box.editing { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(255,0,127,0.12); }
     .box h3 { font-size: 15px; margin-bottom: 12px; }
 
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -75,6 +81,7 @@
       padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
     .item-card.off { opacity: 0.55; }
+    .item-info { flex: 1; min-width: 0; }
     .item-info h4 { font-size: 14px; font-weight: 800; }
     .item-info p { font-size: 12px; color: var(--muted); }
     .badge {
@@ -83,11 +90,13 @@
     }
     .badge.clicks { background: rgba(57,255,20,0.2); color: #0B4F03; }
 
-    .actions { display: flex; gap: 6px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 5px; justify-content: flex-end; }
     .btn-sm {
-      padding: 6px 10px; border-radius: 7px; border: none; font-size: 11px;
+      padding: 6px 9px; border-radius: 7px; border: none; font-size: 11px;
       font-weight: 800; cursor: pointer; background: var(--text); color: #FFF;
     }
+    .btn-sm.order { background: #F3F4F6; color: var(--text); border: 1px solid var(--border); }
+    .btn-sm.edit { background: #FEF3C7; color: #92400E; }
     .btn-sm.del { background: #FEE2E2; color: #991B1B; }
   </style>
 </head>
@@ -121,11 +130,12 @@
 
     <!-- ABA EMPRESAS -->
     <div id="aba-parceiros" class="panel active">
-      <div class="box">
-        <h3>+ Cadastrar Nova Empresa / Loja</h3>
-        <form onsubmit="salvarParceiro(event)">
-          <input type="text" id="pNome" placeholder="Nome da Empresa (ex: Shake B)" required />
-          <input type="text" id="pSub" placeholder="Subtítulo curto (ex: Shakes & Açaí)" />
+      <div class="box" id="formParceiroBox">
+        <h3 id="formParceiroTitulo">+ Cadastrar Nova Empresa / Loja</h3>
+        <form id="formParceiro" onsubmit="salvarParceiro(event)">
+          <input type="hidden" id="pEditId" value="" />
+          <input type="text" id="pNome" placeholder="Nome da Empresa / Clínica (ex: Espaço Bronze)" required />
+          <input type="text" id="pSub" placeholder="Subtítulo curto (ex: Bronzeamento & Estética)" />
           <div class="row-2">
             <select id="pRegiao">
               <option value="Brasil">🇧🇷 Todo Brasil</option>
@@ -141,15 +151,18 @@
               <option value="Curitiba">Curitiba</option>
             </select>
             <select id="pModalidade">
-              <option value="Loja Física">Loja Física</option>
+              <option value="Loja Física">Loja Física / Presencial</option>
               <option value="Entrega para todo Brasil">Entrega para todo Brasil</option>
               <option value="Serviço Online">Serviço Online</option>
             </select>
           </div>
           <select id="pCategoria">
-            <option value="restaurante">Categoria: Restaurantes</option>
-            <option value="suplementos">Categoria: Suplementos</option>
+            <option value="estetica">Categoria: Estética, Depilação & Bronze</option>
+            <option value="restaurante">Categoria: Restaurantes & Saudáveis</option>
             <option value="moda">Categoria: Moda Praia & Fit</option>
+            <option value="suplementos">Categoria: Suplementos</option>
+            <option value="esportes">Categoria: Academias & Esportes</option>
+            <option value="saude">Categoria: Saúde & Clínicas</option>
             <option value="servico_online">Categoria: Serviço Online</option>
           </select>
           <input type="text" id="pBeneficio" placeholder="Benefício (ex: 🎟️ 10% OFF ou Voucher 30 dias)" />
@@ -157,11 +170,13 @@
           <input type="url" id="pImagem" placeholder="Link da foto/logo (opcional)" />
           <input type="text" id="pCtaTexto" value="Conhecer / WhatsApp" placeholder="Texto do botão" />
           <input type="url" id="pCtaLink" placeholder="Link WhatsApp ou Instagram da loja" required />
-          <button type="submit" class="btn">Publicar no Site</button>
+          <button type="submit" class="btn" id="btnSalvarParceiro">Publicar no Site</button>
+          <button type="button" class="btn-cancel" id="btnCancelarEdicao" style="display:none;" onclick="cancelarEdicao()">Cancelar Edição</button>
         </form>
       </div>
 
-      <h3 style="font-size:15px; margin-bottom:10px;">Empresas Cadastradas</h3>
+      <h3 style="font-size:15px; margin-bottom:4px;">Empresas Cadastradas (Ordem da Grade)</h3>
+      <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Use ⬆️ e ⬇️ para mudar a posição na vitrine.</p>
       <div id="listaParceiros">Carregando...</div>
     </div>
 
@@ -213,6 +228,7 @@
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let adminSenha = localStorage.getItem('achados_admin_pwd') || '';
+    let listaParceirosAtual = [];
 
     async function chamarAdmin(acao, dados = {}) {
       const { data, error } = await sb.rpc('admin_achados_acao', {
@@ -256,16 +272,20 @@
     }
 
     function renderDados(res) {
+      listaParceirosAtual = res.parceiros || [];
       const pDiv = document.getElementById('listaParceiros');
-      pDiv.innerHTML = res.parceiros.map(p => `
+      pDiv.innerHTML = listaParceirosAtual.map((p, idx) => `
         <div class="item-card ${p.ativo ? '' : 'off'}">
           <div class="item-info">
-            <h4>${p.nome}</h4>
+            <h4>#${idx + 1} • ${p.nome}</h4>
             <p>${p.regiao} • ${p.modalidade}</p>
             <span class="badge clicks">👆 ${p.cliques || 0} cliques</span>
             <span class="badge">${p.ativo ? 'Ativo' : 'Pausado'}</span>
           </div>
           <div class="actions">
+            ${idx > 0 ? `<button class="btn-sm order" title="Subir" onclick="moverParceiro(${idx}, -1)">⬆️</button>` : ''}
+            ${idx < listaParceirosAtual.length - 1 ? `<button class="btn-sm order" title="Descer" onclick="moverParceiro(${idx}, 1)">⬇️</button>` : ''}
+            <button class="btn-sm edit" onclick="editarParceiro(${p.id})">✏️</button>
             <button class="btn-sm" onclick="toggleParceiro(${p.id})">${p.ativo ? 'Pausar' : 'Ativar'}</button>
             <button class="btn-sm del" onclick="delParceiro(${p.id})">X</button>
           </div>
@@ -273,7 +293,7 @@
       `).join('') || '<p style="font-size:13px;color:#666;">Nenhuma empresa ainda.</p>';
 
       const iDiv = document.getElementById('listaInfluencers');
-      iDiv.innerHTML = res.influenciadores.map(i => `
+      iDiv.innerHTML = (res.influenciadores || []).map(i => `
         <div class="item-card">
           <div class="item-info">
             <h4>${i.nome} (${i.arroba})</h4>
@@ -286,7 +306,7 @@
       `).join('') || '<p style="font-size:13px;color:#666;">Nenhum influenciador ainda.</p>';
 
       const cDiv = document.getElementById('listaCupons');
-      cDiv.innerHTML = res.cupons.map(c => `
+      cDiv.innerHTML = (res.cupons || []).map(c => `
         <div class="item-card">
           <div class="item-info">
             <h4>🎟️ ${c.codigo}</h4>
@@ -299,8 +319,62 @@
       `).join('') || '<p style="font-size:13px;color:#666;">Nenhum cupom usado ainda.</p>';
     }
 
+    async function moverParceiro(index, direcao) {
+      const alvoIndex = index + direcao;
+      if (alvoIndex < 0 || alvoIndex >= listaParceirosAtual.length) return;
+
+      // Troca os itens de posição no array local e renumera ordem (10, 20, 30...)
+      const copia = [...listaParceirosAtual];
+      const temp = copia[index];
+      copia[index] = copia[alvoIndex];
+      copia[alvoIndex] = temp;
+
+      await Promise.all(
+        copia.map((item, i) => chamarAdmin('reordenar_parceiro', { id: item.id, ordem: (i + 1) * 10 }))
+      );
+      fazerLogin();
+    }
+
+    function editarParceiro(id) {
+      const p = listaParceirosAtual.find(item => item.id === id);
+      if (!p) return;
+
+      document.getElementById('pEditId').value = p.id;
+      document.getElementById('pNome').value = p.nome || '';
+      document.getElementById('pSub').value = p.subtitulo || '';
+      document.getElementById('pRegiao').value = p.regiao || 'Brasil';
+      document.getElementById('pModalidade').value = p.modalidade || 'Loja Física';
+
+      const cats = ['estetica', 'restaurante', 'moda', 'suplementos', 'esportes', 'saude', 'servico_online'];
+      const catEncontrada = (p.tags || []).find(t => cats.includes(t)) || 'estetica';
+      document.getElementById('pCategoria').value = catEncontrada;
+
+      document.getElementById('pBeneficio').value = p.beneficio || '';
+      document.getElementById('pDesc').value = p.descricao || '';
+      document.getElementById('pImagem').value = p.imagem_url || '';
+      document.getElementById('pCtaTexto').value = p.cta_texto || 'Conhecer / WhatsApp';
+      document.getElementById('pCtaLink').value = p.cta_link || '';
+
+      document.getElementById('formParceiroBox').classList.add('editing');
+      document.getElementById('formParceiroTitulo').textContent = `✏️ Editando: ${p.nome}`;
+      document.getElementById('btnSalvarParceiro').textContent = 'Salvar Alterações';
+      document.getElementById('btnCancelarEdicao').style.display = 'block';
+
+      document.getElementById('formParceiroBox').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function cancelarEdicao() {
+      document.getElementById('formParceiro').reset();
+      document.getElementById('pEditId').value = '';
+      document.getElementById('formParceiroBox').classList.remove('editing');
+      document.getElementById('formParceiroTitulo').textContent = '+ Cadastrar Nova Empresa / Loja';
+      document.getElementById('btnSalvarParceiro').textContent = 'Publicar no Site';
+      document.getElementById('btnCancelarEdicao').style.display = 'none';
+    }
+
     async function salvarParceiro(e) {
       e.preventDefault();
+      const editId = document.getElementById('pEditId').value;
       const mod = document.getElementById('pModalidade').value;
       const cat = document.getElementById('pCategoria').value;
       const tags = [cat];
@@ -308,7 +382,7 @@
       if (mod === 'Serviço Online') tags.push('servico_online');
       if (mod === 'Entrega para todo Brasil') tags.push('entrega_brasil');
 
-      await chamarAdmin('add_parceiro', {
+      const payload = {
         nome: document.getElementById('pNome').value,
         subtitulo: document.getElementById('pSub').value,
         regiao: document.getElementById('pRegiao').value,
@@ -319,8 +393,16 @@
         imagem_url: document.getElementById('pImagem').value,
         cta_texto: document.getElementById('pCtaTexto').value,
         cta_link: document.getElementById('pCtaLink').value
-      });
-      e.target.reset();
+      };
+
+      if (editId) {
+        payload.id = Number(editId);
+        await chamarAdmin('edit_parceiro', payload);
+      } else {
+        await chamarAdmin('add_parceiro', payload);
+      }
+
+      cancelarEdicao();
       fazerLogin();
     }
 
