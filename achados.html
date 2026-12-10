@@ -678,20 +678,20 @@
   <div class="marquee-wrapper" aria-label="Categorias do portal">
     <div class="marquee-track">
       <div class="marquee-item">RESTAURANTES <span class="marquee-dot">●</span></div>
-      <div class="marquee-item">MODA PRAIA <span class="marquee-dot">●</span></div>
-      <div class="marquee-item">ROUPAS FIT <span class="marquee-dot">●</span></div>
+      <div class="marquee-item">ESTÉTICA, DEPILAÇÃO & BRONZE <span class="marquee-dot">●</span></div>
+      <div class="marquee-item">MODA PRAIA & FIT <span class="marquee-dot">●</span></div>
       <div class="marquee-item">SUPLEMENTOS <span class="marquee-dot">●</span></div>
       <div class="marquee-item">PERSONAL & NUTRIÇÃO <span class="marquee-dot">●</span></div>
-      <div class="marquee-item">ESTÉTICA & SAÚDE <span class="marquee-dot">●</span></div>
-      <div class="marquee-item">ESPORTES & PRAIA <span class="marquee-dot">●</span></div>
+      <div class="marquee-item">ACADEMIAS & ESPORTES <span class="marquee-dot">●</span></div>
+      <div class="marquee-item">SAÚDE & CLÍNICAS <span class="marquee-dot">●</span></div>
       <!-- Repetição para loop infinito suave -->
       <div class="marquee-item">RESTAURANTES <span class="marquee-dot">●</span></div>
-      <div class="marquee-item">MODA PRAIA <span class="marquee-dot">●</span></div>
-      <div class="marquee-item">ROUPAS FIT <span class="marquee-dot">●</span></div>
+      <div class="marquee-item">ESTÉTICA, DEPILAÇÃO & BRONZE <span class="marquee-dot">●</span></div>
+      <div class="marquee-item">MODA PRAIA & FIT <span class="marquee-dot">●</span></div>
       <div class="marquee-item">SUPLEMENTOS <span class="marquee-dot">●</span></div>
       <div class="marquee-item">PERSONAL & NUTRIÇÃO <span class="marquee-dot">●</span></div>
-      <div class="marquee-item">ESTÉTICA & SAÚDE <span class="marquee-dot">●</span></div>
-      <div class="marquee-item">ESPORTES & PRAIA <span class="marquee-dot">●</span></div>
+      <div class="marquee-item">ACADEMIAS & ESPORTES <span class="marquee-dot">●</span></div>
+      <div class="marquee-item">SAÚDE & CLÍNICAS <span class="marquee-dot">●</span></div>
     </div>
   </div>
 
@@ -700,7 +700,7 @@
     <section class="hero">
       <div class="container">
         <h1>Os melhores achados <span>saudáveis e fit</span> para o que você busca.</h1>
-        <p class="hero-sub">Descubra lojas, alimentação saudável, moda fit e profissionais selecionados perto de você ou com entrega para todo o Brasil.</p>
+        <p class="hero-sub">Descubra lojas, estética, alimentação saudável, moda fit e profissionais selecionados perto de você ou com entrega para todo o Brasil.</p>
 
         <div class="voucher-box">
           <div class="voucher-top">
@@ -722,7 +722,7 @@
         <div class="search-row">
           <div class="search-bar">
             <span class="search-icon">🔍</span>
-            <input type="text" id="searchInput" onkeyup="renderDirectory()" placeholder="Buscar roupas, suplementos, estética, restaurantes..." />
+            <input type="text" id="searchInput" onkeyup="renderDirectory()" placeholder="Buscar estética, depilação, bronze, roupas, suplementos..." />
           </div>
           <select id="regionSelect" class="region-select" onchange="handleRegionChange()">
             <option value="Brasil">🇧🇷 Todo Brasil</option>
@@ -745,9 +745,12 @@
           <button class="tab-btn" onclick="setFilter('entrega_brasil', this)">📦 Entrega para todo Brasil</button>
           <button class="tab-btn" onclick="setFilter('loja_fisica', this)">🏪 Loja Física</button>
           <button class="tab-btn" onclick="setFilter('servico_online', this)">💻 Serviço Online</button>
-          <button class="tab-btn" onclick="setFilter('restaurante', this)">🥗 Restaurantes</button>
-          <button class="tab-btn" onclick="setFilter('suplementos', this)">💊 Suplementos</button>
+          <button class="tab-btn" onclick="setFilter('estetica', this)">✨ Estética, Depilação & Bronze</button>
+          <button class="tab-btn" onclick="setFilter('restaurante', this)">🥗 Restaurantes & Saudáveis</button>
           <button class="tab-btn" onclick="setFilter('moda', this)">👙 Moda Praia & Fit</button>
+          <button class="tab-btn" onclick="setFilter('suplementos', this)">💊 Suplementos</button>
+          <button class="tab-btn" onclick="setFilter('esportes', this)">🏋️ Academias & Esportes</button>
+          <button class="tab-btn" onclick="setFilter('saude', this)">🏥 Saúde & Clínicas</button>
         </div>
 
         <!-- Conteúdo Dinâmico da Vitrine -->
@@ -783,7 +786,7 @@
 
     async function initPortal() {
       const [resParceiros, resInfluencers] = await Promise.all([
-        sb.from('achados_parceiros').select('*').eq('ativo', true).order('id', { ascending: true }),
+        sb.from('achados_parceiros').select('*').eq('ativo', true).order('ordem', { ascending: true }).order('id', { ascending: true }),
         sb.from('achados_influenciadores').select('*').eq('ativo', true).order('id', { ascending: true })
       ]);
 
@@ -941,7 +944,6 @@
       feedback.className = 'voucher-feedback success';
       feedback.innerHTML = `✅ Cupom <strong>${rawCode}</strong> ativado! Abrindo seu WhatsApp...`;
 
-      // Aguarda o Supabase registrar o uso antes de abrir o WhatsApp
       try {
         await sb.rpc('registrar_cupom_dinamico', { p_codigo: rawCode });
       } catch (e) {}
