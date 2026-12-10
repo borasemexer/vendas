@@ -49,7 +49,6 @@
       background: var(--pink); color: #FFF; font-family: 'Montserrat', sans-serif;
       font-weight: 800; font-size: 14px; cursor: pointer;
     }
-    .btn-dark { background: var(--text); }
 
     /* Abas */
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
@@ -209,8 +208,8 @@
   </div>
 
   <script>
-    const SUPABASE_URL = 'COLOQUE_SUA_URL_AQUI';
-    const SUPABASE_ANON_KEY = 'COLOQUE_SUA_ANON_KEY_AQUI';
+    const SUPABASE_URL = 'https://dzbnxmsbvpmvedvmkpyw.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_feLA-KCJdktL1sQXrUvumQ_baC8pSjZ';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let adminSenha = localStorage.getItem('achados_admin_pwd') || '';
