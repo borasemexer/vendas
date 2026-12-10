@@ -941,14 +941,13 @@
       feedback.className = 'voucher-feedback success';
       feedback.innerHTML = `✅ Cupom <strong>${rawCode}</strong> ativado! Abrindo seu WhatsApp...`;
 
+      // Aguarda o Supabase registrar o uso antes de abrir o WhatsApp
       try {
-        sb.rpc('registrar_cupom_dinamico', { p_codigo: rawCode });
+        await sb.rpc('registrar_cupom_dinamico', { p_codigo: rawCode });
       } catch (e) {}
 
       const msg = encodeURIComponent(`Vim pela ${nomeFormatado} e quero o desafio de 30 dias gratuito`);
-      setTimeout(() => {
-        window.open(`https://wa.me/5511942829387?text=${msg}`, '_blank');
-      }, 700);
+      window.open(`https://wa.me/5511942829387?text=${msg}`, '_blank');
     }
 
     // Preenche automaticamente se vier ?cupom=BIA30 na URL
