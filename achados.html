@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg: #FFFFFF;
@@ -405,9 +406,6 @@
       padding: 10px;
       text-align: center;
       color: #FFFFFF;
-    }
-
-    .brand-banner.tmm {
       background: linear-gradient(135deg, #0F1115 0%, #2A0819 100%);
     }
 
@@ -775,73 +773,26 @@
   </footer>
 
   <script>
-    // Parceiros Oficiais Ativos
-    const partnersData = [
-      {
-        id: 1,
-        name: 'Tô Me Mexendo',
-        subtitle: 'App Oficial de Treino & Dieta',
-        bannerClass: 'tmm',
-        category: 'servico_online',
-        tags: ['servico_online', 'entrega_brasil'],
-        modalityLabel: 'Serviço Online',
-        region: 'Brasil', // Disponível nacionalmente
-        description: 'Treinos para casa ou academia, plano alimentar personalizado, desafios e suporte diário para criar constância.',
-        benefit: '✨ 3 treinos na semana + dieta flexível com doce todo dia',
-        ctaText: 'Conhecer o Programa',
-        ctaLink: 'https://www.instagram.com/tomemexendo'
-      },
-      {
-        id: 2,
-        name: 'Personal Online Tainan',
-        subtitle: 'Consultoria de Treino Individual',
-        bannerClass: 'personal',
-        category: 'servico_online',
-        tags: ['servico_online', 'entrega_brasil'],
-        modalityLabel: 'Serviço Online',
-        region: 'Brasil',
-        description: 'Planejamento de treinos individualizado adaptado à sua rotina, objetivo e nível, em casa ou na academia.',
-        benefit: '💪 Acompanhamento direto e ajustes periódicos',
-        ctaText: 'Falar no WhatsApp',
-        ctaLink: 'https://wa.me/5511942829387?text=Oi%20Tainan!%20Vi%20seu%20perfil%20no%20AchadosFit%20e%20quero%20saber%20sobre%20a%20consultoria%20de%20treino%20online!'
-      },
-      {
-        id: 3,
-        name: 'Nutricionista Letícia Costa',
-        subtitle: 'Atendimento Nutricional Online',
-        bannerClass: 'nutri',
-        category: 'servico_online',
-        tags: ['servico_online', 'entrega_brasil'],
-        modalityLabel: 'Serviço Online',
-        region: 'Brasil',
-        description: 'Plano alimentar individualizado sem terrorismos nutricionais, focado em emagrecimento, definição e saúde.',
-        benefit: '🥗 Consulta online com cardápio prático para o dia a dia',
-        ctaText: 'Agendar Consulta',
-        ctaLink: 'https://wa.me/5511942829387?text=Oi!%20Vi%20o%20perfil%20da%20Nutricionista%20Let%C3%ADcia%20Costa%20no%20AchadosFit%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es!'
-      }
-    ];
+    const SUPABASE_URL = 'https://dzbnxmsbvpmvedvmkpyw.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_feLA-KCJdktL1sQXrUvumQ_baC8pSjZ';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    // Influenciadores Ativos
-    const influencersData = [
-      {
-        initials: 'TR',
-        handle: '@tomemexendo',
-        name: 'Tainan Rodrigues',
-        region: 'Brasil',
-        bio: 'Constância sem radicalismo: treino, alimentação prática e hábitos reais.',
-        link: 'https://instagram.com/tomemexendo'
-      }
-    ];
-
-    // Cupons válidos para ativação
-    const validCoupons = {
-      'TAINAN30': 'Tainan Rodrigues (@tainantomemexendo)',
-      'LETICIA30': 'Nutricionista Letícia Costa',
-      'TMM30': 'Tô Me Mexendo Oficial',
-      'ACHADOS30': 'Portal AchadosFit'
-    };
-
+    let partnersData = [];
+    let influencersData = [];
     let currentFilter = 'all';
+
+    async function initPortal() {
+      const [resParceiros, resInfluencers] = await Promise.all([
+        sb.from('achados_parceiros').select('*').eq('ativo', true).order('id', { ascending: true }),
+        sb.from('achados_influenciadores').select('*').eq('ativo', true).order('id', { ascending: true })
+      ]);
+
+      if (resParceiros.data) partnersData = resParceiros.data;
+      if (resInfluencers.data) influencersData = resInfluencers.data;
+
+      renderDirectory();
+      renderInfluencers();
+    }
 
     function handleRegionChange() {
       const select = document.getElementById('regionSelect');
@@ -859,24 +810,29 @@
       renderDirectory();
     }
 
+    async function trackClick(partnerId) {
+      try {
+        await sb.rpc('registrar_clique_parceiro', { p_id: partnerId });
+      } catch (e) {}
+    }
+
     function renderDirectory() {
       const container = document.getElementById('directoryContainer');
       const searchText = document.getElementById('searchInput').value.toLowerCase().trim();
       const selectedRegion = document.getElementById('regionSelect').value;
 
       const filtered = partnersData.filter(item => {
-        // Quando está em "Todo Brasil", mostra os nacionais.
-        // Quando seleciona uma cidade específica, mostra apenas os cadastrados naquela cidade específica (deixando vazio se ainda não houver loja local).
         const matchRegion = selectedRegion === 'Brasil'
-          ? item.region === 'Brasil'
-          : item.region === selectedRegion;
+          ? item.regiao === 'Brasil'
+          : item.regiao === selectedRegion;
 
-        const matchFilter = currentFilter === 'all' || item.tags.includes(currentFilter);
+        const tags = item.tags || [];
+        const matchFilter = currentFilter === 'all' || tags.includes(currentFilter);
 
         const matchSearch = !searchText ||
-          item.name.toLowerCase().includes(searchText) ||
-          item.description.toLowerCase().includes(searchText) ||
-          item.modalityLabel.toLowerCase().includes(searchText);
+          (item.nome || '').toLowerCase().includes(searchText) ||
+          (item.descricao || '').toLowerCase().includes(searchText) ||
+          (item.modalidade || '').toLowerCase().includes(searchText);
 
         return matchRegion && matchFilter && matchSearch;
       });
@@ -904,19 +860,23 @@
           ${filtered.map(item => `
             <article class="card">
               <div class="card-media">
-                <div class="brand-banner ${item.bannerClass}">
-                  <strong>${item.name}</strong>
-                  <span>${item.subtitle}</span>
-                </div>
-                <span class="cat-badge">${item.modalityLabel}</span>
-                <span class="modality-badge">${item.region === 'Brasil' ? '🇧🇷 Nacional' : '📍 ' + item.region}</span>
+                ${item.imagem_url ? `
+                  <img src="${item.imagem_url}" alt="${item.nome}" loading="lazy" />
+                ` : `
+                  <div class="brand-banner ${item.banner_estilo || 'tmm'}">
+                    <strong>${item.nome}</strong>
+                    <span>${item.subtitulo || ''}</span>
+                  </div>
+                `}
+                <span class="cat-badge">${item.modalidade}</span>
+                <span class="modality-badge">${item.regiao === 'Brasil' ? '🇧🇷 Nacional' : '📍 ' + item.regiao}</span>
               </div>
 
               <div class="card-body">
-                <h3>${item.name}</h3>
-                <p>${item.description}</p>
-                <div class="benefit-pill">${item.benefit}</div>
-                <a href="${item.ctaLink}" target="_blank" class="btn-card">${item.ctaText}</a>
+                <h3>${item.nome}</h3>
+                <p>${item.descricao || ''}</p>
+                ${item.beneficio ? `<div class="benefit-pill">${item.beneficio}</div>` : ''}
+                <a href="${item.cta_link || '#'}" target="_blank" onclick="trackClick(${item.id})" class="btn-card">${item.cta_texto || 'Conhecer'}</a>
               </div>
             </article>
           `).join('')}
@@ -929,7 +889,7 @@
       const selectedRegion = document.getElementById('regionSelect').value;
 
       const filteredInf = influencersData.filter(inf =>
-        selectedRegion === 'Brasil' ? inf.region === 'Brasil' : inf.region === selectedRegion
+        selectedRegion === 'Brasil' ? inf.regiao === 'Brasil' : inf.regiao === selectedRegion
       );
 
       if (filteredInf.length === 0) {
@@ -947,11 +907,11 @@
         <div class="influencers-grid">
           ${filteredInf.map(inf => `
             <div class="inf-card">
-              <div class="inf-avatar">${inf.initials}</div>
-              <div class="inf-handle">${inf.handle}</div>
-              <div class="inf-name">${inf.name}</div>
-              <p class="inf-desc">${inf.bio}</p>
-              <a href="${inf.link}" target="_blank" class="btn-inf">Ver Perfil</a>
+              <div class="inf-avatar">${inf.iniciais}</div>
+              <div class="inf-handle">${inf.arroba}</div>
+              <div class="inf-name">${inf.nome}</div>
+              <p class="inf-desc">${inf.bio || ''}</p>
+              <a href="${inf.link_perfil || '#'}" target="_blank" class="btn-inf">Ver Perfil</a>
             </div>
           `).join('')}
           <div class="inf-card placeholder-slot">
@@ -964,29 +924,42 @@
       `;
     }
 
-    function handleRedeem(event) {
+    async function handleRedeem(event) {
       event.preventDefault();
       const rawCode = document.getElementById('couponInput').value.trim().toUpperCase();
       const feedback = document.getElementById('voucherFeedback');
 
-      if (validCoupons[rawCode]) {
-        const originName = validCoupons[rawCode];
-        feedback.className = 'voucher-feedback success';
-        feedback.innerHTML = `✅ Cupom <strong>${rawCode}</strong> validado! Redirecionando para ativar seu 1 mês de Tô Me Mexendo...`;
-
-        const msg = encodeURIComponent(`Oi! Ganhei 1 mês de Tô Me Mexendo pelo AchadosFit com o cupom ${rawCode} (${originName}) e quero ativar meu acesso!`);
-        setTimeout(() => {
-          window.open(`https://wa.me/5511942829387?text=${msg}`, '_blank');
-        }, 800);
-      } else {
+      if (rawCode.length < 4 || !rawCode.endsWith('30')) {
         feedback.className = 'voucher-feedback error';
-        feedback.innerHTML = `❌ Cupom "${rawCode}" não encontrado. Confira se digitou corretamente.`;
+        feedback.textContent = '❌ Cupom inválido. Confira o código enviado (ex: BIA30).';
+        return;
       }
+
+      const nomeBruto = rawCode.slice(0, -2);
+      const nomeFormatado = nomeBruto.charAt(0).toUpperCase() + nomeBruto.slice(1).toLowerCase();
+
+      feedback.className = 'voucher-feedback success';
+      feedback.innerHTML = `✅ Cupom <strong>${rawCode}</strong> ativado! Abrindo seu WhatsApp...`;
+
+      try {
+        sb.rpc('registrar_cupom_dinamico', { p_codigo: rawCode });
+      } catch (e) {}
+
+      const msg = encodeURIComponent(`Vim pela ${nomeFormatado} e quero o desafio de 30 dias gratuito`);
+      setTimeout(() => {
+        window.open(`https://wa.me/5511942829387?text=${msg}`, '_blank');
+      }, 700);
+    }
+
+    // Preenche automaticamente se vier ?cupom=BIA30 na URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const cupomUrl = urlParams.get('cupom');
+    if (cupomUrl) {
+      document.getElementById('couponInput').value = cupomUrl.toUpperCase();
     }
 
     // Inicializa
-    renderDirectory();
-    renderInfluencers();
+    initPortal();
   </script>
 </body>
 </html>
