@@ -814,8 +814,9 @@
       const selectedRegion = document.getElementById('regionSelect').value;
 
       const filtered = partnersData.filter(item => {
+        // Quando "Todo Brasil" estiver selecionado, exibe TODOS (nacionais + todas as cidades)
         const matchRegion = selectedRegion === 'Brasil'
-          ? item.regiao === 'Brasil'
+          ? true
           : item.regiao === selectedRegion;
 
         const tags = item.tags || [];
@@ -824,7 +825,8 @@
         const matchSearch = !searchText ||
           (item.nome || '').toLowerCase().includes(searchText) ||
           (item.descricao || '').toLowerCase().includes(searchText) ||
-          (item.modalidade || '').toLowerCase().includes(searchText);
+          (item.modalidade || '').toLowerCase().includes(searchText) ||
+          (item.regiao || '').toLowerCase().includes(searchText);
 
         return matchRegion && matchFilter && matchSearch;
       });
@@ -880,8 +882,9 @@
       const container = document.getElementById('influencersContainer');
       const selectedRegion = document.getElementById('regionSelect').value;
 
+      // Quando "Todo Brasil" estiver selecionado, exibe TODOS os influenciadores ativos
       const filteredInf = influencersData.filter(inf =>
-        selectedRegion === 'Brasil' ? inf.regiao === 'Brasil' : inf.regiao === selectedRegion
+        selectedRegion === 'Brasil' ? true : inf.regiao === selectedRegion
       );
 
       if (filteredInf.length === 0) {
