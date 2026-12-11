@@ -591,11 +591,6 @@
       align-items: center;
     }
 
-    .inf-card.placeholder-slot {
-      border: 1.5px dashed #CBD5E1;
-      background: rgba(255, 255, 255, 0.7);
-    }
-
     .inf-avatar {
       width: 54px;
       height: 54px;
@@ -610,12 +605,6 @@
       justify-content: center;
       margin-bottom: 8px;
       border: 2px solid var(--pink);
-    }
-
-    .inf-card.placeholder-slot .inf-avatar {
-      background: var(--surface);
-      color: var(--text-muted);
-      border-color: #CBD5E1;
     }
 
     .inf-handle {
@@ -899,8 +888,8 @@
         container.innerHTML = `
           <div class="space-box" style="width: 100%;">
             <div class="icon">✨</div>
-            <h4>Espaço para influenciadores</h4>
-            <p>Criadores de conteúdo fitness e bem-estar de ${selectedRegion} aparecerão aqui.</p>
+            <h4>Nenhum influenciador cadastrado</h4>
+            <p>Ainda não há criadores selecionados para ${selectedRegion}.</p>
           </div>
         `;
         return;
@@ -921,12 +910,6 @@
               <a href="${inf.link_perfil || '#'}" target="_blank" class="btn-inf">Ver Perfil</a>
             </div>
           `).join('')}
-          <div class="inf-card placeholder-slot">
-            <div class="inf-avatar">+</div>
-            <div class="inf-handle" style="color:#5A606E;">Em breve</div>
-            <div class="inf-name">Espaço para influenciadores</div>
-            <p class="inf-desc">Novos perfis da curadoria AchadosFit em atualização.</p>
-          </div>
         </div>
       `;
     }
