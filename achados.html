@@ -141,7 +141,7 @@
       padding: 0 14px;
     }
 
-    /* Hero + Validador de 1 Mês Grátis (Destaque Rosa Invertido) */
+    /* Hero + Validador de 1 Mês Grátis (Destaque Verde Neon) */
     .hero {
       padding: 24px 0 20px;
       text-align: center;
@@ -167,8 +167,8 @@
     }
 
     .voucher-box {
-      background: var(--pink);
-      color: #FFFFFF;
+      background: var(--neon);
+      color: var(--text);
       border: 2px solid var(--text);
       box-shadow: 4px 4px 0px var(--text);
       border-radius: 16px;
@@ -188,18 +188,18 @@
 
     .voucher-title {
       font-family: 'Montserrat', sans-serif;
-      font-weight: 800;
+      font-weight: 900;
       font-size: 13.5px;
       line-height: 1.3;
-      color: #FFFFFF;
+      color: var(--text);
     }
 
     .badge-free {
-      background: var(--neon);
-      color: var(--text);
+      background: var(--text);
+      color: var(--neon);
       font-size: 10px;
       font-weight: 900;
-      padding: 3px 8px;
+      padding: 4px 8px;
       border-radius: 6px;
       text-transform: uppercase;
       white-space: nowrap;
@@ -216,7 +216,7 @@
       padding: 11px 12px;
       background: #FFFFFF;
       color: var(--text);
-      border: 2px solid #FFFFFF;
+      border: 2px solid var(--text);
       border-radius: 10px;
       font-family: 'Montserrat', sans-serif;
       font-weight: 800;
@@ -226,19 +226,19 @@
     }
 
     .voucher-input::placeholder {
-      color: #7A8291;
+      color: #6B7280;
       font-weight: 700;
       text-transform: none;
     }
 
     .voucher-input:focus {
-      border-color: var(--neon);
+      border-color: var(--pink);
     }
 
     .btn-redeem {
-      background: #FFFFFF;
-      color: var(--pink);
-      border: 2px solid #FFFFFF;
+      background: var(--pink);
+      color: #FFFFFF;
+      border: 2px solid var(--text);
       padding: 11px 18px;
       border-radius: 10px;
       font-family: 'Montserrat', sans-serif;
@@ -250,9 +250,8 @@
     }
 
     .btn-redeem:hover {
-      background: var(--neon);
-      border-color: var(--neon);
-      color: var(--text);
+      background: var(--text);
+      color: var(--neon);
     }
 
     .voucher-feedback {
@@ -268,7 +267,7 @@
       display: block;
       background: #FFFFFF;
       color: #0B4F03;
-      border: 1.5px solid var(--neon);
+      border: 1.5px solid var(--text);
     }
 
     .voucher-feedback.error {
@@ -943,9 +942,6 @@
         return;
       }
 
-      const nomeBruto = rawCode.slice(0, -2);
-      const nomeFormatado = nomeBruto.charAt(0).toUpperCase() + nomeBruto.slice(1).toLowerCase();
-
       feedback.className = 'voucher-feedback success';
       feedback.innerHTML = `✅ Cupom <strong>${rawCode}</strong> ativado! Abrindo seu WhatsApp...`;
 
@@ -953,7 +949,7 @@
         await sb.rpc('registrar_cupom_dinamico', { p_codigo: rawCode });
       } catch (e) {}
 
-      const msg = encodeURIComponent(`Vim pela ${nomeFormatado} e quero o desafio de 30 dias gratuito`);
+      const msg = encodeURIComponent(`Olá! Ativei o cupom ${rawCode} e quero liberar meu acesso`);
       window.open(`https://wa.me/5511942829387?text=${msg}`, '_blank');
     }
 
