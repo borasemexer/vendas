@@ -55,6 +55,22 @@
       font-weight: 700; font-size: 13px; cursor: pointer; margin-top: 8px;
     }
 
+    /* Upload direto da galeria */
+    .upload-box {
+      border: 1.5px dashed #CBD5E1; border-radius: 10px; padding: 10px 12px;
+      margin-bottom: 10px; background: #FAFAFB;
+    }
+    .upload-label {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--text); color: #FFF; padding: 9px 12px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 800; cursor: pointer; margin-bottom: 8px;
+    }
+    .upload-status { font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .preview-img {
+      width: 64px; height: 64px; border-radius: 10px; object-fit: cover;
+      border: 1.5px solid var(--border); display: none; margin-bottom: 8px;
+    }
+
     /* Abas */
     .tabs { display: flex; gap: 8px; margin-bottom: 16px; }
     .tab {
@@ -81,6 +97,10 @@
       padding: 12px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
     .item-card.off { opacity: 0.55; }
+    .item-thumb {
+      width: 44px; height: 44px; border-radius: 8px; object-fit: cover;
+      background: #EEE; flex-shrink: 0;
+    }
     .item-info { flex: 1; min-width: 0; }
     .item-info h4 { font-size: 14px; font-weight: 800; }
     .item-info p { font-size: 12px; color: var(--muted); }
@@ -112,8 +132,8 @@
     <div class="login-box">
       <h2>Acesso Restrito</h2>
       <p>Digite a senha administrativa do AchadosFit</p>
-      <form onsubmit="fazerLogin(event)">
-        <input type="password" id="senhaInput" placeholder="Senha do Admin" required />
+      <form onsubmit="fazerLogin(event)" autocomplete="off">
+        <input type="password" id="senhaInput" placeholder="Senha do Admin" autocomplete="new-password" required />
         <button type="submit" class="btn">Entrar</button>
       </form>
       <p id="loginErro" style="color:#DC2626; margin-top:10px; font-weight:700;"></p>
@@ -167,7 +187,18 @@
           </select>
           <input type="text" id="pBeneficio" placeholder="Benefício (ex: 🎟️ 10% OFF ou Voucher 30 dias)" />
           <textarea id="pDesc" rows="2" placeholder="Descrição rápida do que oferecem"></textarea>
-          <input type="url" id="pImagem" placeholder="Link da foto/logo (opcional)" />
+
+          <!-- Upload direto da galeria para Empresa -->
+          <div class="upload-box">
+            <label class="upload-label">
+              📷 Escolher foto/logo da galeria
+              <input type="file" accept="image/*" style="display:none;" onchange="uploadImagem(this, 'pImagem', 'pUploadStatus', 'pPreview')" />
+            </label>
+            <div id="pUploadStatus" class="upload-status"></div>
+            <img id="pPreview" class="preview-img" alt="Prévia" />
+            <input type="url" id="pImagem" placeholder="Ou cole o link da foto/logo aqui (opcional)" style="margin-bottom:0;" oninput="atualizarPreview('pImagem', 'pPreview')" />
+          </div>
+
           <input type="text" id="pCtaTexto" value="Conhecer / WhatsApp" placeholder="Texto do botão" />
           <input type="url" id="pCtaLink" placeholder="Link WhatsApp ou Instagram da loja" required />
           <button type="submit" class="btn" id="btnSalvarParceiro">Publicar no Site</button>
@@ -182,9 +213,10 @@
 
     <!-- ABA INFLUENCIADORES -->
     <div id="aba-influencers" class="panel">
-      <div class="box">
-        <h3>+ Cadastrar Influenciador</h3>
-        <form onsubmit="salvarInfluencer(event)">
+      <div class="box" id="formInfBox">
+        <h3 id="formInfTitulo">+ Cadastrar Influenciador</h3>
+        <form id="formInf" onsubmit="salvarInfluencer(event)">
+          <input type="hidden" id="iEditId" value="" />
           <input type="text" id="iNome" placeholder="Nome (ex: Bia Silva)" required />
           <input type="text" id="iArroba" placeholder="Instagram (ex: @biasilva)" required />
           <select id="iRegiao">
@@ -201,8 +233,21 @@
             <option value="Curitiba">Curitiba</option>
           </select>
           <textarea id="iBio" rows="2" placeholder="Bio curta (ex: Treino, praia e estilo de vida saudável)"></textarea>
+
+          <!-- Upload direto da galeria para Influenciador -->
+          <div class="upload-box">
+            <label class="upload-label">
+              📷 Escolher foto do influencer na galeria
+              <input type="file" accept="image/*" style="display:none;" onchange="uploadImagem(this, 'iFoto', 'iUploadStatus', 'iPreview')" />
+            </label>
+            <div id="iUploadStatus" class="upload-status"></div>
+            <img id="iPreview" class="preview-img" style="border-radius:50%;" alt="Prévia" />
+            <input type="url" id="iFoto" placeholder="Ou cole o link da foto aqui (opcional)" style="margin-bottom:0;" oninput="atualizarPreview('iFoto', 'iPreview')" />
+          </div>
+
           <input type="url" id="iLink" placeholder="Link do Instagram (https://instagram.com/...)" required />
-          <button type="submit" class="btn">Salvar Influenciador</button>
+          <button type="submit" class="btn" id="btnSalvarInf">Salvar Influenciador</button>
+          <button type="button" class="btn-cancel" id="btnCancelarEdicaoInf" style="display:none;" onclick="cancelarEdicaoInf()">Cancelar Edição</button>
         </form>
       </div>
 
@@ -227,8 +272,51 @@
     const SUPABASE_ANON_KEY = 'sb_publishable_feLA-KCJdktL1sQXrUvumQ_baC8pSjZ';
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-    let adminSenha = localStorage.getItem('achados_admin_pwd') || '';
+    localStorage.removeItem('achados_admin_pwd');
+    let adminSenha = '';
     let listaParceirosAtual = [];
+    let listaInfluencersAtual = [];
+
+    function atualizarPreview(inputId, previewId) {
+      const url = document.getElementById(inputId).value.trim();
+      const img = document.getElementById(previewId);
+      if (url) {
+        img.src = url;
+        img.style.display = 'block';
+      } else {
+        img.style.display = 'none';
+      }
+    }
+
+    async function uploadImagem(fileInput, targetInputId, statusId, previewId) {
+      const file = fileInput.files[0];
+      if (!file) return;
+
+      const statusEl = document.getElementById(statusId);
+      statusEl.style.color = '#5A606E';
+      statusEl.textContent = '⏳ Enviando imagem...';
+
+      const ext = file.name.split('.').pop() || 'jpg';
+      const fileName = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
+
+      const { error } = await sb.storage.from('fotos').upload(fileName, file, {
+        cacheControl: '3600',
+        upsert: false
+      });
+
+      if (error) {
+        statusEl.style.color = '#DC2626';
+        statusEl.textContent = '❌ Erro no envio: ' + error.message;
+        return;
+      }
+
+      const { data: pub } = sb.storage.from('fotos').getPublicUrl(fileName);
+      document.getElementById(targetInputId).value = pub.publicUrl;
+      atualizarPreview(targetInputId, previewId);
+
+      statusEl.style.color = '#0B4F03';
+      statusEl.textContent = '✅ Imagem carregada com sucesso!';
+    }
 
     async function chamarAdmin(acao, dados = {}) {
       const { data, error } = await sb.rpc('admin_achados_acao', {
@@ -245,14 +333,16 @@
       const input = document.getElementById('senhaInput');
       if (input.value) adminSenha = input.value.trim();
 
+      if (!adminSenha) return;
+
       const res = await chamarAdmin('listar');
       if (!res || !res.ok) {
         document.getElementById('loginErro').textContent = res?.erro || 'Senha incorreta.';
-        localStorage.removeItem('achados_admin_pwd');
+        adminSenha = '';
         return;
       }
 
-      localStorage.setItem('achados_admin_pwd', adminSenha);
+      document.getElementById('loginErro').textContent = '';
       document.getElementById('loginView').style.display = 'none';
       document.getElementById('adminView').style.display = 'block';
       document.getElementById('btnLogout').style.display = 'inline-block';
@@ -260,7 +350,7 @@
     }
 
     function logout() {
-      localStorage.removeItem('achados_admin_pwd');
+      adminSenha = '';
       location.reload();
     }
 
@@ -276,6 +366,7 @@
       const pDiv = document.getElementById('listaParceiros');
       pDiv.innerHTML = listaParceirosAtual.map((p, idx) => `
         <div class="item-card ${p.ativo ? '' : 'off'}">
+          ${p.imagem_url ? `<img src="${p.imagem_url}" class="item-thumb" alt="${p.nome}" />` : ''}
           <div class="item-info">
             <h4>#${idx + 1} • ${p.nome}</h4>
             <p>${p.regiao} • ${p.modalidade}</p>
@@ -292,14 +383,17 @@
         </div>
       `).join('') || '<p style="font-size:13px;color:#666;">Nenhuma empresa ainda.</p>';
 
+      listaInfluencersAtual = res.influenciadores || [];
       const iDiv = document.getElementById('listaInfluencers');
-      iDiv.innerHTML = (res.influenciadores || []).map(i => `
+      iDiv.innerHTML = listaInfluencersAtual.map(i => `
         <div class="item-card">
+          ${i.foto_url ? `<img src="${i.foto_url}" class="item-thumb" style="border-radius:50%;" alt="${i.nome}" />` : ''}
           <div class="item-info">
             <h4>${i.nome} (${i.arroba})</h4>
             <p>Região: ${i.regiao}</p>
           </div>
           <div class="actions">
+            <button class="btn-sm edit" onclick="editarInfluencer(${i.id})">✏️</button>
             <button class="btn-sm del" onclick="delInfluencer(${i.id})">Excluir</button>
           </div>
         </div>
@@ -323,7 +417,6 @@
       const alvoIndex = index + direcao;
       if (alvoIndex < 0 || alvoIndex >= listaParceirosAtual.length) return;
 
-      // Troca os itens de posição no array local e renumera ordem (10, 20, 30...)
       const copia = [...listaParceirosAtual];
       const temp = copia[index];
       copia[index] = copia[alvoIndex];
@@ -352,6 +445,9 @@
       document.getElementById('pBeneficio').value = p.beneficio || '';
       document.getElementById('pDesc').value = p.descricao || '';
       document.getElementById('pImagem').value = p.imagem_url || '';
+      atualizarPreview('pImagem', 'pPreview');
+      document.getElementById('pUploadStatus').textContent = '';
+
       document.getElementById('pCtaTexto').value = p.cta_texto || 'Conhecer / WhatsApp';
       document.getElementById('pCtaLink').value = p.cta_link || '';
 
@@ -366,6 +462,8 @@
     function cancelarEdicao() {
       document.getElementById('formParceiro').reset();
       document.getElementById('pEditId').value = '';
+      document.getElementById('pPreview').style.display = 'none';
+      document.getElementById('pUploadStatus').textContent = '';
       document.getElementById('formParceiroBox').classList.remove('editing');
       document.getElementById('formParceiroTitulo').textContent = '+ Cadastrar Nova Empresa / Loja';
       document.getElementById('btnSalvarParceiro').textContent = 'Publicar no Site';
@@ -417,16 +515,59 @@
       fazerLogin();
     }
 
+    function editarInfluencer(id) {
+      const i = listaInfluencersAtual.find(item => item.id === id);
+      if (!i) return;
+
+      document.getElementById('iEditId').value = i.id;
+      document.getElementById('iNome').value = i.nome || '';
+      document.getElementById('iArroba').value = i.arroba || '';
+      document.getElementById('iRegiao').value = i.regiao || 'Brasil';
+      document.getElementById('iBio').value = i.bio || '';
+      document.getElementById('iFoto').value = i.foto_url || '';
+      atualizarPreview('iFoto', 'iPreview');
+      document.getElementById('iUploadStatus').textContent = '';
+      document.getElementById('iLink').value = i.link_perfil || '';
+
+      document.getElementById('formInfBox').classList.add('editing');
+      document.getElementById('formInfTitulo').textContent = `✏️ Editando: ${i.nome}`;
+      document.getElementById('btnSalvarInf').textContent = 'Salvar Alterações';
+      document.getElementById('btnCancelarEdicaoInf').style.display = 'block';
+
+      document.getElementById('formInfBox').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function cancelarEdicaoInf() {
+      document.getElementById('formInf').reset();
+      document.getElementById('iEditId').value = '';
+      document.getElementById('iPreview').style.display = 'none';
+      document.getElementById('iUploadStatus').textContent = '';
+      document.getElementById('formInfBox').classList.remove('editing');
+      document.getElementById('formInfTitulo').textContent = '+ Cadastrar Influenciador';
+      document.getElementById('btnSalvarInf').textContent = 'Salvar Influenciador';
+      document.getElementById('btnCancelarEdicaoInf').style.display = 'none';
+    }
+
     async function salvarInfluencer(e) {
       e.preventDefault();
-      await chamarAdmin('add_influenciador', {
+      const editId = document.getElementById('iEditId').value;
+      const payload = {
         nome: document.getElementById('iNome').value,
         arroba: document.getElementById('iArroba').value,
         regiao: document.getElementById('iRegiao').value,
         bio: document.getElementById('iBio').value,
+        foto_url: document.getElementById('iFoto').value,
         link_perfil: document.getElementById('iLink').value
-      });
-      e.target.reset();
+      };
+
+      if (editId) {
+        payload.id = Number(editId);
+        await chamarAdmin('edit_influenciador', payload);
+      } else {
+        await chamarAdmin('add_influenciador', payload);
+      }
+
+      cancelarEdicaoInf();
       fazerLogin();
     }
 
@@ -435,8 +576,6 @@
       await chamarAdmin('del_influenciador', { id });
       fazerLogin();
     }
-
-    if (adminSenha) fazerLogin();
   </script>
 </body>
 </html>
