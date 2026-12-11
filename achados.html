@@ -910,7 +910,11 @@
         <div class="influencers-grid">
           ${filteredInf.map(inf => `
             <div class="inf-card">
-              <div class="inf-avatar">${inf.iniciais}</div>
+              ${inf.foto_url ? `
+                <img src="${inf.foto_url}" alt="${inf.nome}" class="inf-avatar" style="object-fit:cover; padding:0;" loading="lazy" />
+              ` : `
+                <div class="inf-avatar">${inf.iniciais}</div>
+              `}
               <div class="inf-handle">${inf.arroba}</div>
               <div class="inf-name">${inf.nome}</div>
               <p class="inf-desc">${inf.bio || ''}</p>
